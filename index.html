@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ouvrio : devis et factures par WhatsApp pour artisans</title>
+<meta name="description" content="Dictez votre devis sur WhatsApp : Ouvrio le chiffre, le fait signer et émet la facture électronique obligatoire en 2027. Pour les artisans du bâtiment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#f2f2f0);--mut:light-dark(#555,#b4b4b0);--or:#ff5a1f;--or2:light-dark(#fff1ea,#2a1a12);--line:light-dark(#e6e6e6,#2a2b2e);--card:light-dark(#fff,#1a1b1e);--wa:#0b6b4f;--chat:light-dark(#efe7dd,#0f1a17);--bub:light-dark(#fff,#1f2c28);--mine:light-dark(#d9fdd3,#134d3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.2vw,56px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:800;font-stretch:125%;font-size:22px;display:flex;gap:8px;align-items:center;text-decoration:none}
+.logo i{width:26px;height:26px;background:var(--or);border-radius:6px;display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px 6px;border:3px solid #fff;border-top:0;border-radius:0 0 8px 8px}
+nav .lk{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav .lk a{text-decoration:none;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.hero{background:linear-gradient(180deg,var(--bg) 0 62%,var(--or) 62%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
+.tag{display:inline-block;background:var(--or2);color:var(--or);font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:18px;font-size:14px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.small{font-size:14px;color:var(--mut)}
+.phone{justify-self:center;width:min(360px,100%);aspect-ratio:9/18.5;background:#121212;border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #333}
+.scr{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat)}
+.top{background:var(--wa);color:#fff;padding:22px 16px 12px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-weight:800}
+.top b{display:block;font-size:15px}.top span{font-size:12px;opacity:.85}
+.msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:14px}
+.m{max-width:85%;background:var(--bub);padding:8px 10px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:.4s}
+.m.on{opacity:1;transform:none}
+.m.me{align-self:flex-end;background:var(--mine)}
+.voice{display:flex;align-items:center;gap:8px}
+.voice .pl{width:0;height:0;border-left:10px solid var(--wa);border-block:7px solid transparent}
+.wave{display:flex;gap:2px;align-items:center;height:22px}
+.wave s{width:3px;background:var(--wa);border-radius:2px}
+.doc{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px;background:var(--card)}
+.doc b{display:block}.doc table{width:100%;font-size:12px;border-collapse:collapse}.doc td{padding:2px 0}.doc td+td{text-align:right}
+.ok{color:var(--wa);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.step{border-top:6px solid var(--or);padding-top:14px}
+.step em{font-style:normal;font-weight:800;font-size:44px;font-stretch:125%;color:var(--or);line-height:1}
+.dark{background:#141414;color:#f2f2f0}
+.dark .small,.dark p{color:#c9c9c4}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.cnt{display:flex;gap:14px;flex-wrap:wrap}
+.cnt div{background:#222;border-radius:12px;padding:14px 18px;min-width:96px}
+.cnt b{display:block;font-size:clamp(34px,5vw,56px);font-stretch:125%;color:var(--or);line-height:1}
+.fines{display:grid;gap:10px;margin-top:18px}
+.fines div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #333;padding:8px 0}
+.fines b{color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.plan{border:2px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;background:var(--card)}
+.plan.hl{border-color:var(--or);box-shadow:0 18px 40px -24px var(--or)}
+.price{font-size:44px;font-weight:800;font-stretch:112%;line-height:1}
+.price small{font-size:16px;color:var(--mut);font-weight:500}
+.plan ul{padding:0;list-style:none;margin:16px 0 20px;flex:1}
+.plan li{padding:6px 0 6px 26px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(-45deg)}
+.sw{display:flex;gap:8px;align-items:center;margin-top:10px}
+.cmp{display:grid;gap:10px;margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center}
+.bar{height:30px;border-radius:6px;background:var(--line);position:relative}
+.bar span{position:absolute;inset:0 auto 0 0;background:var(--or);border-radius:6px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.bar.g span{background:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:18px}
+details p{margin:10px 0 0}
+.wl{background:var(--or);color:#fff}
+.wl form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:18px;max-width:900px}
+.wl input,.wl select{min-height:48px;border-radius:10px;border:0;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:#141414}
+.wl .btn{background:#141414}
+.wl p{color:#fff}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:860px){.hero .in,.cd{grid-template-columns:minmax(0,1fr)}.hero{background:linear-gradient(180deg,var(--bg) 0 70%,var(--or) 70%)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr)}.wl form{grid-template-columns:minmax(0,1fr)}nav .lk{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="#top"><i></i>Ouvrio</a><div class="lk"><a href="#comment">Comment ça marche</a><a href="#reforme">Réforme 2027</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></div><a class="btn" href="#liste">Essai gratuit</a></div></nav>
+
+<header class="band hero" id="top"><div class="in">
+ <div>
+  <span class="tag">Pour plombiers, électriciens, maçons, peintres, couvreurs…</span>
+  <h1>Dictez votre devis sur WhatsApp. Il repart chiffré, signé et facturé.</h1>
+  <p class="lead">Ouvrio transforme un message vocal envoyé depuis le chantier en devis professionnel, le fait signer par votre client, encaisse l'acompte et émet la facture électronique obligatoire en septembre 2027. Aucune appli à apprendre.</p>
+  <div class="cta"><a class="btn" href="#liste">Essayer 14 jours gratuitement</a><a class="btn ghost" href="#comment">Voir comment ça marche</a></div>
+  <p class="small">Sans carte bancaire. Sans engagement. Conforme facture électronique via une plateforme agréée.</p>
+ </div>
+ <div class="phone" aria-label="Démonstration de conversation WhatsApp avec Ouvrio"><div class="scr">
+  <div class="top"><div class="av">O</div><div><b>Ouvrio</b><span>assistant devis et factures</span></div></div>
+  <div class="msgs" id="msgs"></div>
+ </div></div>
+</div></header>
+
+<section class="band" id="comment"><div class="in">
+ <h2>Du chantier à l'encaissement, en quatre messages.</h2>
+ <p class="lead">Vous parlez comme à un collègue. Ouvrio s'occupe de la paperasse, des prix, des mentions légales et des relances.</p>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band dark" id="reforme"><div class="in cd">
+ <div>
+  <h2>Le 1er septembre 2027, toutes les TPE devront émettre des factures électroniques.</h2>
+  <p>Depuis septembre 2026, chaque entreprise doit déjà pouvoir recevoir des factures électroniques. En septembre 2027, l'émission devient obligatoire pour les PME, TPE et micro-entreprises, via une plateforme agréée. Un PDF envoyé par mail ne suffira plus.</p>
+  <div class="fines">
+   <div><span>Facture non émise au bon format</span><b>50 € par facture</b></div>
+   <div><span>Pas de plateforme agréée</span><b>500 €</b></div>
+   <div><span>Plafond annuel</span><b>15 000 €</b></div>
+  </div>
+  <p class="small" style="margin-top:12px">Sources : service-public.gouv.fr et moneyvox.fr, à jour de décembre 2026.</p>
+ </div>
+ <div>
+  <p class="small">Temps restant avant l'obligation d'émission</p>
+  <div class="cnt" id="cnt"><div><b id="cj">–</b>jours</div><div><b id="cs">–</b>semaines</div></div>
+  <p style="margin-top:18px">Avec Ouvrio, vous êtes conforme dès votre premier devis. Rien à installer, rien à paramétrer.</p>
+  <a class="btn" href="#liste">Être prêt avant l'échéance</a>
+ </div>
+</div></section>
+
+<section class="band" id="tarifs"><div class="in">
+ <h2>Un prix d'artisan, pas de logiciel d'entreprise.</h2>
+ <p class="lead">14 jours gratuits sur toutes les formules. Prix fondateur réservé aux 1 000 premiers inscrits : −30 % à vie.</p>
+ <div class="sw"><input type="checkbox" id="fond" checked style="width:22px;height:22px;accent-color:#ff5a1f"><label for="fond">Afficher le prix fondateur</label></div>
+ <div class="plans" id="plans"></div>
+ <h3 style="margin-top:44px">Combien de temps vous récupérez chaque semaine (estimation)</h3>
+ <div class="cmp" id="cmp"></div>
+ <p class="small" style="margin-top:10px">Estimation interne pour un artisan qui fait 6 devis et 8 factures par semaine. À confirmer pendant la bêta.</p>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="in">
+ <h2>Questions fréquentes</h2>
+ <div id="faqs"></div>
+</div></section>
+
+<section class="band wl" id="liste"><div class="in">
+ <h2>Rejoignez la bêta et bloquez le prix fondateur.</h2>
+ <p>Les premiers accès ouvrent par métier et par région. Vous serez prévenu par SMS ou email.</p>
+ <form id="f">
+  <input id="em" type="text" required placeholder="Email ou téléphone" aria-label="Email ou téléphone" autocomplete="email">
+  <select id="mt" aria-label="Votre métier"><option>Plombier chauffagiste</option><option>Électricien</option><option>Maçon</option><option>Peintre</option><option>Couvreur</option><option>Menuisier</option><option>Carreleur</option><option>Autre métier du bâtiment</option></select>
+  <button class="btn" type="submit">Je m'inscris</button>
+ </form>
+ <p id="msg" class="small" style="color:#fff;margin-top:10px">Vos coordonnées servent uniquement à vous prévenir de l'ouverture de la bêta. Désinscription sur simple demande à hello@northweblab.com.</p>
+</div></section>
+
+<footer><div class="in">Ouvrio est un projet en préparation. Nom et marque à vérifier. Mentions légales, CGV et politique de confidentialité à publier avant lancement.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const wave=Array.from({length:22},(_,i)=>`<s style="height:${6+Math.round(14*Math.abs(Math.sin(i*1.7)))}px"></s>`).join('');
+const conv=[
+ ['me',`<div class="voice"><span class="pl"></span><div class="wave">${wave}</div><span>0:42</span></div>`],
+ ['',`J'ai compris : remplacement chauffe-eau 200 L chez Mme Martin, 12 rue des Lilas. Dépose de l'ancien, groupe de sécurité neuf, 4 h de main-d'œuvre. Je prépare le devis.`],
+ ['',`<div class="doc"><b>Devis D-2027-118</b><table><tr><td>Chauffe-eau 200 L</td><td>689 €</td></tr><tr><td>Groupe de sécurité</td><td>48 €</td></tr><tr><td>Main-d'œuvre 4 h</td><td>240 €</td></tr><tr><td><b>Total TTC (TVA 10 %)</b></td><td><b>1 074,70 €</b></td></tr></table></div>Je l'envoie à Mme Martin avec un acompte de 30 % ?`],
+ ['me','Oui vas-y'],
+ ['',`<span class="ok">Signé par Mme Martin. Acompte de 322,41 € reçu.</span> Je prépare la facture électronique dès que vous me dites que le chantier est fini.`]
+];
+const box=$('msgs');
+box.innerHTML=conv.map(([w,h])=>`<div class="m ${w}">${h}</div>`).join('');
+const ms=[...box.children];let k=0;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){ if(red){ms.forEach(m=>m.classList.add('on'));return}
+ if(k<ms.length){ms[k++].classList.add('on');setTimeout(tick,1400)}else{setTimeout(()=>{ms.forEach(m=>m.classList.remove('on'));k=0;setTimeout(tick,600)},4000)} }
+tick();
+
+const steps=[
+ ['Parlez','Envoyez un vocal ou une photo depuis le chantier. Ouvrio comprend les termes du métier.'],
+ ['Validez','Le devis arrive chiffré avec vos prix, vos mentions légales et la bonne TVA. Un mot pour corriger.'],
+ ['Faites signer','Votre client signe en ligne et paie l\'acompte par carte ou virement. Relances automatiques.'],
+ ['Encaissez','La facture électronique part au bon format via une plateforme agréée. Export prêt pour votre comptable.']
+];
+$('steps').innerHTML=steps.map(([t,d],i)=>`<div class="step"><em>${i+1}</em><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const plans=[
+ ['Solo',29,'Pour démarrer seul',['Devis et factures illimités par vocal','Facture électronique conforme','Signature en ligne de vos clients','Relances automatiques'],0],
+ ['Pro',59,'Le plus choisi par les artisans établis',['Tout Solo','Acomptes et paiements en ligne','Votre bibliothèque de prix apprise automatiquement','Suivi de rentabilité par chantier','Export comptable'],1],
+ ['Équipe',119,'Jusqu\'à 5 personnes',['Tout Pro','Devis par les chefs de chantier','Planning des interventions','Support prioritaire au téléphone'],0]
+];
+function drawPlans(){const f=$('fond').checked;
+ $('plans').innerHTML=plans.map(([n,p,s,l,h])=>{const v=f?Math.round(p*0.7):p;
+ return `<div class="plan ${h?'hl':''}"><h3>${n}</h3><p class="small">${s}</p><div class="price">${v} €<small> HT / mois</small></div>${f?`<p class="small" style="margin:6px 0 0"><s>${p} €</s> prix fondateur</p>`:''}<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${h?'':'ghost'}" href="#liste">Essayer ${n}</a></div>`}).join('')}
+$('fond').addEventListener('change',drawPlans);drawPlans();
+
+const cmp=[['Méthode actuelle (Word, Excel, papier)',100,'6 h 30',1],['Logiciel classique',55,'3 h 30',1],['Ouvrio par WhatsApp',20,'1 h 20',0]];
+$('cmp').innerHTML=cmp.map(([n,w,t,g])=>`<div class="row"><span>${n}</span><div class="bar ${g?'g':''}"><span style="width:${w}%">${t}</span></div></div>`).join('');
+
+const faqs=[
+ ['Est-ce que je dois installer une application ?','Non. Tout se fait dans WhatsApp, que vous utilisez déjà. Un espace web vous permet de retrouver vos documents si besoin.'],
+ ['Mes factures seront-elles conformes à la réforme ?','Oui. Ouvrio émet les factures au format électronique officiel et les transmet via une plateforme agréée partenaire, comme l\'exige la loi à partir de septembre 2027.'],
+ ['Et si l\'IA se trompe dans un prix ?','Rien ne part sans votre validation. Vous relisez le devis, vous corrigez d\'un mot, et Ouvrio retient vos prix pour les fois suivantes.'],
+ ['Je peux importer mes anciens clients et mes prix ?','Oui, envoyez un fichier Excel ou une photo de votre ancien devis, Ouvrio s\'en charge.'],
+ ['Que se passe-t-il après les 14 jours ?','Vous choisissez une formule ou vous arrêtez. Vous pouvez exporter tous vos documents à tout moment.']
+];
+$('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+function cd(){const t=new Date(2027,8,1),n=new Date(),d=Math.max(0,Math.ceil((t-n)/864e5));$('cj').textContent=d.toLocaleString('fr-FR');$('cs').textContent=Math.floor(d/7)}
+cd();
+
+$('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('f').querySelector('button');b.disabled=true;$('msg').textContent='Envoi…';
+ try{const r=await fetch('https://formsubmit.co/ajax/hello@northweblab.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({contact:$('em').value,metier:$('mt').value,_subject:'Ouvrio : nouvelle inscription bêta',_template:'table'})});
+ if(!r.ok)throw 0;$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('f').reset()}
+ catch(_){$('msg').textContent='Oups, l\'envoi a échoué. Écrivez-nous à hello@northweblab.com.'}b.disabled=false});
+}
+</script>
+
+</body>
+</html>

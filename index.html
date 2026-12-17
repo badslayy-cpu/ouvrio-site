@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ouvrio : devis et factures par WhatsApp pour artisans</title>
 <meta name="description" content="Dictez votre devis sur WhatsApp : Ouvrio le chiffre, le fait signer et émet la facture électronique obligatoire en 2027. Pour les artisans du bâtiment.">
-<link rel="canonical" href="https://badslayy-cpu.github.io/ouvrio-site/">
+<link rel="canonical" href="https://ouvrio.github.io/">
 <meta property="og:title" content="Ouvrio : votre voix devient un devis signé">
 <meta property="og:description" content="L'assistant WhatsApp des artisans du bâtiment : vocal, devis, signature, acompte et facture électronique 2027.">
 <meta name="theme-color" content="#07080a">
@@ -400,12 +400,12 @@ $('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</
 
 /* waitlist (FormSubmit) */
 $('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('f').querySelector('button');b.disabled=true;$('msg').textContent='Envoi…';
- const data={contact:$('em').value,metier:$('mt').value,_subject:'Ouvrio : nouvelle inscription bêta',_template:'table',_captcha:'false',_url:'https://badslayy-cpu.github.io/ouvrio-site/'};
+ const data={contact:$('em').value,metier:$('mt').value,_subject:'Ouvrio : nouvelle inscription bêta',_template:'table',_captcha:'false',_url:'https://ouvrio.github.io/'};
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
  try{const r=await fetch('https://formsubmit.co/ajax/hello@northweblab.com',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
   clearTimeout(tm);if(!r.ok)throw 0;$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('f').reset();b.disabled=false}
  catch(_){clearTimeout(tm);const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/hello@northweblab.com';
-  Object.entries({...data,_next:'https://badslayy-cpu.github.io/ouvrio-site/#merci'}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)});
+  Object.entries({...data,_next:'https://ouvrio.github.io/#merci'}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)});
   document.body.appendChild(f);f.submit()}});
 if(/abonnement=ok/.test(location.search)){$('msg').textContent='Merci pour votre précommande ! Votre prix fondateur est bloqué. On vous écrit dès l\'ouverture de votre accès.';$('liste').scrollIntoView()}else if(location.hash==='#merci'){$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('liste').scrollIntoView()}
 

@@ -88,6 +88,18 @@ main,footer{position:relative;z-index:1}
 .hr{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
 
 /* demo */
+.ex{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.ex .vn{border:1px solid rgba(224,176,131,.25);border-radius:18px;padding:22px 24px;background:rgba(255,255,255,.02)}
+.ex .vn small{display:block;color:var(--cu);letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin-bottom:10px}
+.ex .vn q{font-family:"Instrument Serif",serif;font-size:clamp(20px,2vw,26px);line-height:1.35;quotes:"« " " »"}
+.ex table{width:100%;border-collapse:collapse;font-size:14px}
+.ex th,.ex td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}
+.ex th:first-child,.ex td:first-child{text-align:left}.ex td:not(:first-child){white-space:nowrap}
+.ex th{color:var(--cu);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ex tfoot td{border:0;padding-top:6px}.ex tfoot tr:last-child td{font-weight:700;font-size:16px}
+.ex .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ex .fic{font-size:12px;opacity:.6;margin-top:14px}
+@media(max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
 .phone{justify-self:center;width:min(350px,100%);aspect-ratio:9/18.6;border-radius:52px;padding:11px;background:linear-gradient(160deg,#2a2b2f,#0e0f11 40%,#1d1e21);box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.15),0 0 120px -30px rgba(224,176,131,.25);transform:perspective(1400px) rotateY(-12deg) rotateX(4deg);transition:transform 1.2s var(--ease)}
 .phone:hover{transform:perspective(1400px) rotateY(-4deg) rotateX(1deg)}
@@ -190,7 +202,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 
 <header class="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="Ouvrio, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="#e0b083" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 10.5v3M10 8.5v7M12.5 6.5v11M15 8.5v7M17.5 10.5v3" stroke-linecap="round"/></svg>Ouvrio</a>
- <nav class="lk" aria-label="Sections"><a href="#voix">Comment ça marche</a><a href="#reforme">Réforme 2027</a><a href="#tarifs">Tarifs</a><a href="guides/">Guides</a></nav>
+ <nav class="lk" aria-label="Sections"><a href="#voix">Comment ça marche</a><a href="#exemple">Exemple</a><a href="#reforme">Réforme 2027</a><a href="#tarifs">Tarifs</a><a href="guides/">Guides</a></nav>
  <a class="btn" href="#liste">Rejoindre la bêta</a>
 </div></header>
 
@@ -243,6 +255,37 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   <div class="top"><div class="av">O</div><div><b>Ouvrio</b><span>en ligne</span></div></div>
   <div class="msgs" id="msgs"></div>
  </div></div>
+</div></section>
+
+<div class="hr"></div>
+
+<section class="sec solid" id="exemple"><div class="wrap">
+ <div class="sec-head">
+  <span class="eyebrow rv">Exemple concret</span>
+  <h2 class="rv">40 secondes de vocal, <em>un devis prêt à signer.</em></h2>
+  <p class="lead rv">Voici ce que produit Ouvrio à partir d'un message vocal type, dicté comme sur un chantier. L'entreprise et la cliente sont fictives ; les documents sont générés par notre moteur.</p>
+ </div>
+ <div class="ex">
+  <div class="vn rv"><small>Vocal reçu · 0:38</small><q>Devis pour Mme Durand, 8 avenue Jean-Jaurès à Lyon 7. Remplacement chauffe-eau électrique 200 litres, ballon à 690, groupe de sécurité et raccords 65, dépose et recyclage de l'ancien 80, et trois heures de main-d'œuvre. Logement de plus de deux ans, TVA à 10. Acompte 30 %.</q></div>
+  <div class="rv">
+   <table aria-label="Devis généré">
+    <thead><tr><th>Désignation</th><th>Qté</th><th>Total HT</th></tr></thead>
+    <tbody>
+     <tr><td>Chauffe-eau électrique 200 L</td><td>1 u</td><td>690,00 €</td></tr>
+     <tr><td>Groupe de sécurité + raccords</td><td>1 forfait</td><td>65,00 €</td></tr>
+     <tr><td>Dépose et recyclage ancien ballon</td><td>1 forfait</td><td>80,00 €</td></tr>
+     <tr><td>Main-d'œuvre installation</td><td>3 h × 55 €</td><td>165,00 €</td></tr>
+    </tbody>
+    <tfoot>
+     <tr><td>Total HT</td><td></td><td>1 000,00 €</td></tr>
+     <tr><td>TVA 10 % (rénovation)</td><td></td><td>100,00 €</td></tr>
+     <tr><td>Total TTC · acompte 330 € à la signature</td><td></td><td>1 100,00 €</td></tr>
+    </tfoot>
+   </table>
+   <div class="dl"><a class="btn" href="exemples/devis-exemple-chauffe-eau.pdf" target="_blank" rel="noopener">Voir le devis PDF</a><a class="btn ghost" href="exemples/facture-exemple-chauffe-eau.pdf" target="_blank" rel="noopener">Voir la facture PDF</a></div>
+   <p class="fic">Exemple de démonstration : entreprise, SIRET et cliente fictifs. Les prix sont ceux dictés par l'artisan, Ouvrio ne les invente pas.</p>
+  </div>
+ </div>
 </div></section>
 
 <div class="hr"></div>

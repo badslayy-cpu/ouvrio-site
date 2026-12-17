@@ -5,201 +5,347 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ouvrio : devis et factures par WhatsApp pour artisans</title>
 <meta name="description" content="Dictez votre devis sur WhatsApp : Ouvrio le chiffre, le fait signer et émet la facture électronique obligatoire en 2027. Pour les artisans du bâtiment.">
+<link rel="canonical" href="https://badslayy-cpu.github.io/ouvrio-site/">
+<meta property="og:title" content="Ouvrio : votre voix devient un devis signé">
+<meta property="og:description" content="L'assistant WhatsApp des artisans du bâtiment : vocal, devis, signature, acompte et facture électronique 2027.">
+<meta name="theme-color" content="#07080a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#f2f2f0);--mut:light-dark(#555,#b4b4b0);--or:#ff5a1f;--or2:light-dark(#fff1ea,#2a1a12);--line:light-dark(#e6e6e6,#2a2b2e);--card:light-dark(#fff,#1a1b1e);--wa:#0b6b4f;--chat:light-dark(#efe7dd,#0f1a17);--bub:light-dark(#fff,#1f2c28);--mine:light-dark(#d9fdd3,#134d3a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0c0d10;--ink:#f4f1ea;--mut:#9d9a93;--dim:#6b6964;--line:rgba(244,241,234,.09);--line2:rgba(244,241,234,.16);--cu:#e0b083;--cu2:#b9794a;--glass:rgba(255,255,255,.035);--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
-h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(34px,5.2vw,56px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px}
-p{margin:0 0 1em;max-width:62ch}
+html{scroll-padding-top:90px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cu);color:#111}
 a{color:inherit}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{font-weight:800;font-stretch:125%;font-size:22px;display:flex;gap:8px;align-items:center;text-decoration:none}
-.logo i{width:26px;height:26px;background:var(--or);border-radius:6px;display:inline-block;position:relative}
-.logo i::after{content:"";position:absolute;inset:7px 6px;border:3px solid #fff;border-top:0;border-radius:0 0 8px 8px}
-nav .lk{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
-nav .lk a{text-decoration:none;color:var(--mut)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.hero{background:linear-gradient(180deg,var(--bg) 0 62%,var(--or) 62%)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
-.tag{display:inline-block;background:var(--or2);color:var(--or);font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:18px;font-size:14px}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
-.small{font-size:14px;color:var(--mut)}
-.phone{justify-self:center;width:min(360px,100%);aspect-ratio:9/18.5;background:#121212;border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #333}
-.scr{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat)}
-.top{background:var(--wa);color:#fff;padding:22px 16px 12px;display:flex;gap:10px;align-items:center}
-.av{width:36px;height:36px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-weight:800}
-.top b{display:block;font-size:15px}.top span{font-size:12px;opacity:.85}
-.msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:14px}
-.m{max-width:85%;background:var(--bub);padding:8px 10px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:.4s}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.015em;line-height:1.02}
+h1{font-size:clamp(46px,8.2vw,124px)}
+h2{font-size:clamp(38px,5.6vw,84px)}
+h3{font-size:clamp(26px,2.4vw,34px);line-height:1.1}
+em{font-style:italic;background:linear-gradient(100deg,#f6dcc0 0%,var(--cu) 45%,var(--cu2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+p{margin:0 0 1em;max-width:58ch}
+.wrap{width:min(1320px,100% - 2*max(5vw,20px));margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--cu)}
+.lead{font-size:clamp(17px,1.35vw,20px);color:var(--mut);line-height:1.6}
+.small{font-size:13.5px;color:var(--dim)}
+
+/* nav */
+.nav{position:fixed;inset:16px 0 auto;z-index:20;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;gap:28px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(10,11,13,.55);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);pointer-events:auto;max-width:1000px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.02em;font-size:17px}
+.logo svg{width:22px;height:22px}
+.nav .lk{display:flex;gap:26px;margin-left:auto;font-size:14px}
+.nav .lk a{text-decoration:none;color:var(--mut);transition:color .3s}
+.nav .lk a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--ink);color:#0b0b0c;font:600 15px/1 Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .5s var(--ease),background .3s,box-shadow .5s var(--ease);white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(224,176,131,.55)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn .ar{transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--cu)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px;border-radius:6px}
+
+/* 3D stage */
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .6s}
+#stage canvas{width:100%;height:100%;display:block}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 72% 42%,rgba(224,176,131,.13),transparent 70%),radial-gradient(40% 40% at 15% 90%,rgba(80,110,160,.08),transparent 70%)}
+main,footer{position:relative;z-index:1}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 80px}
+.hero .wrap{display:grid;gap:34px}
+.hero h1{max-width:9.5ch}
+.hero .lead{max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);font-size:13px;color:var(--mut);width:max-content;max-width:100%}
+.pill b{color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 4px rgba(224,176,131,.18);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(224,176,131,0)}}
+.scrollhint{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:30px}
+.scrollhint i{width:1px;height:46px;background:linear-gradient(var(--cu),transparent);display:block;animation:drip 2.6s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* story chapters */
+.story{position:relative}
+.chap{min-height:100svh;display:flex;align-items:center;padding:80px 0}
+.chap .txt{max-width:500px}
+.num{font-family:"Instrument Serif",serif;font-size:15px;color:var(--cu);letter-spacing:.1em;display:block;margin-bottom:22px}
+.chap h2{margin-bottom:26px}
+.chap ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.chap li{display:flex;gap:12px;align-items:baseline;color:var(--mut);font-size:15px}
+.chap li::before{content:"";width:16px;height:1px;background:var(--cu);flex:none;transform:translateY(-4px)}
+
+/* generic section */
+.sec{padding:clamp(100px,14vw,200px) 0;position:relative}
+.sec.solid{background:var(--bg)}
+.sec-head{display:grid;gap:24px;margin-bottom:clamp(50px,6vw,90px)}
+.sec-head h2{max-width:14ch}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.phone{justify-self:center;width:min(350px,100%);aspect-ratio:9/18.6;border-radius:52px;padding:11px;background:linear-gradient(160deg,#2a2b2f,#0e0f11 40%,#1d1e21);box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.15),0 0 120px -30px rgba(224,176,131,.25);transform:perspective(1400px) rotateY(-12deg) rotateX(4deg);transition:transform 1.2s var(--ease)}
+.phone:hover{transform:perspective(1400px) rotateY(-4deg) rotateX(1deg)}
+.scr{height:100%;border-radius:42px;overflow:hidden;display:flex;flex-direction:column;background:#0d1412}
+.top{background:#121c19;color:#fff;padding:26px 18px 14px;display:flex;gap:11px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05)}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(140deg,#f3d2b0,var(--cu2));display:grid;place-items:center;color:#1a1310;font-family:"Instrument Serif",serif;font-size:20px}
+.top b{display:block;font-size:14.5px;font-weight:600}.top span{font-size:11.5px;color:#7fa89b}
+.msgs{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:13px;line-height:1.45;color:#e8ece9}
+.m{max-width:86%;background:#1a2622;padding:9px 11px;border-radius:14px 14px 14px 4px;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .m.on{opacity:1;transform:none}
-.m.me{align-self:flex-end;background:var(--mine)}
+.m.me{align-self:flex-end;background:#1f4a3b;border-radius:14px 14px 4px 14px}
 .voice{display:flex;align-items:center;gap:8px}
-.voice .pl{width:0;height:0;border-left:10px solid var(--wa);border-block:7px solid transparent}
+.voice .pl{width:0;height:0;border-left:9px solid #9fe0c5;border-block:6px solid transparent}
 .wave{display:flex;gap:2px;align-items:center;height:22px}
-.wave s{width:3px;background:var(--wa);border-radius:2px}
-.doc{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px;background:var(--card)}
-.doc b{display:block}.doc table{width:100%;font-size:12px;border-collapse:collapse}.doc td{padding:2px 0}.doc td+td{text-align:right}
-.ok{color:var(--wa);font-weight:700}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.step{border-top:6px solid var(--or);padding-top:14px}
-.step em{font-style:normal;font-weight:800;font-size:44px;font-stretch:125%;color:var(--or);line-height:1}
-.dark{background:#141414;color:#f2f2f0}
-.dark .small,.dark p{color:#c9c9c4}
-.cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.cnt{display:flex;gap:14px;flex-wrap:wrap}
-.cnt div{background:#222;border-radius:12px;padding:14px 18px;min-width:96px}
-.cnt b{display:block;font-size:clamp(34px,5vw,56px);font-stretch:125%;color:var(--or);line-height:1}
-.fines{display:grid;gap:10px;margin-top:18px}
-.fines div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #333;padding:8px 0}
-.fines b{color:#fff}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.plan{border:2px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;background:var(--card)}
-.plan.hl{border-color:var(--or);box-shadow:0 18px 40px -24px var(--or)}
-.price{font-size:44px;font-weight:800;font-stretch:112%;line-height:1}
-.price small{font-size:16px;color:var(--mut);font-weight:500}
-.plan ul{padding:0;list-style:none;margin:16px 0 20px;flex:1}
-.plan li{padding:6px 0 6px 26px;position:relative}
-.plan li::before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(-45deg)}
-.sw{display:flex;gap:8px;align-items:center;margin-top:10px}
-.cmp{display:grid;gap:10px;margin-top:20px}
-.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center}
-.bar{height:30px;border-radius:6px;background:var(--line);position:relative}
-.bar span{position:absolute;inset:0 auto 0 0;background:var(--or);border-radius:6px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
-.bar.g span{background:var(--mut)}
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{font-weight:700;cursor:pointer;font-size:18px}
-details p{margin:10px 0 0}
-.wl{background:var(--or);color:#fff}
-.wl form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:18px;max-width:900px}
-.wl input,.wl select{min-height:48px;border-radius:10px;border:0;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:#141414}
-.wl .btn{background:#141414}
-.wl p{color:#fff}
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-@media(max-width:860px){.hero .in,.cd{grid-template-columns:minmax(0,1fr)}.hero{background:linear-gradient(180deg,var(--bg) 0 70%,var(--or) 70%)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr)}.wl form{grid-template-columns:minmax(0,1fr)}nav .lk{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.wave s{width:2.5px;background:#9fe0c5;border-radius:2px}
+.doc{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px;margin:2px 0 6px;background:#10181a}
+.doc b{display:block;font-weight:600}.doc table{width:100%;font-size:11.5px;border-collapse:collapse;color:#b8c4c0}.doc td{padding:2px 0}.doc td+td{text-align:right}
+.ok{color:#9fe0c5;font-weight:600}
+.feat{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.feat div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
+.feat .n{font-family:"Instrument Serif",serif;color:var(--cu);font-size:20px}
+.feat b{font-weight:600;display:block;margin-bottom:2px}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+
+/* reform */
+.reform{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,100px);align-items:center}
+.count{font-family:"Instrument Serif",serif;font-size:clamp(110px,19vw,280px);line-height:.85;letter-spacing:-.03em}
+.count small{font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:block;margin-top:18px}
+.fines{display:grid;margin:30px 0 18px;border-top:1px solid var(--line)}
+.fines div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--mut)}
+.fines b{color:var(--ink);font-weight:600;white-space:nowrap}
+
+/* pricing */
+.sw{justify-self:start;display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line2);background:var(--glass)}
+.sw button{border:0;background:transparent;color:var(--mut);font:600 13.5px Manrope,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .4s var(--ease),color .3s}
+.sw button[aria-pressed=true]{background:var(--ink);color:#0b0b0c}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.plan{position:relative;border-radius:28px;padding:34px 30px 30px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid var(--line);transition:transform .7s var(--ease),border-color .4s}
+.plan:hover{transform:translateY(-6px);border-color:var(--line2)}
+.plan.hl{border-color:rgba(224,176,131,.45);background:linear-gradient(180deg,rgba(224,176,131,.1),rgba(255,255,255,.015) 60%)}
+.plan .tg{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cu);font-weight:600}
+.plan h3{font-size:34px}
+.plan .s{color:var(--mut);font-size:14px;margin:6px 0 30px}
+.price{font-family:"Instrument Serif",serif;font-size:72px;line-height:1;letter-spacing:-.02em}
+.price small{font-family:Manrope,sans-serif;font-size:14px;color:var(--mut);letter-spacing:0;margin-left:6px}
+.was{font-size:13px;color:var(--dim);min-height:20px;margin-top:8px}
+.plan ul{padding:0;list-style:none;margin:28px 0 30px;flex:1;display:grid;gap:12px;align-content:start;font-size:15px;color:#cfccc5}
+.plan li{display:flex;gap:12px;align-items:baseline}
+.plan li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cu);flex:none;transform:translateY(-2px)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,100px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:26px 40px 26px 0;font-size:clamp(18px,1.6vw,21px);font-weight:500;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--cu),var(--cu)) center/100% 1px no-repeat,linear-gradient(var(--cu),var(--cu)) center/1px 100% no-repeat;transition:transform .5s var(--ease)}
+details[open] summary::after{transform:rotate(135deg)}
+details p{color:var(--mut);margin:0 0 26px}
+
+/* waitlist */
+.wl{border-radius:40px;padding:clamp(40px,7vw,100px);position:relative;overflow:hidden;background:radial-gradient(80% 120% at 85% 0%,rgba(224,176,131,.22),transparent 60%),linear-gradient(180deg,#111215,#0a0b0d);border:1px solid var(--line)}
+.wl h2{max-width:13ch;margin-bottom:22px}
+.wl form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;margin-top:40px;max-width:940px;padding:8px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.wl input,.wl select{min-height:52px;border-radius:999px;border:0;padding:0 22px;font:inherit;font-size:16px;background:transparent;color:var(--ink);appearance:none;-webkit-appearance:none}
+.wl select{background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e0b083' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 20px center;padding-right:44px}
+.wl select option{background:#111;color:#eee}
+.wl input::placeholder{color:var(--dim)}
+.wl .btn{min-height:52px}
+#msg{margin-top:20px}
+
+footer{padding:60px 0 50px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px;background:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+.js .hero .rv{transition-duration:1.4s}
+
+@media(max-width:900px){
+ .nav{inset:10px 0 auto}.nav .lk{display:none}.nav .wrap{justify-content:space-between;width:calc(100% - 20px)}
+ .hero{align-items:flex-end;padding:300px 0 48px;min-height:100svh}.hero .wrap{gap:26px}.scrollhint{display:none}
+ .demo,.reform,.faq{grid-template-columns:minmax(0,1fr)}
+ .phone{transform:none}.phone:hover{transform:none}
+ .plans{grid-template-columns:minmax(0,1fr)}
+ .chap{align-items:flex-end;padding-bottom:12vh}
+ .chap .txt{background:linear-gradient(180deg,rgba(7,8,10,0),rgba(7,8,10,.75) 18%);padding-top:30px}
+ .wl{border-radius:28px}
+ .wl form{grid-template-columns:minmax(0,1fr);border-radius:24px}
+ .wl input,.wl select{background-color:rgba(255,255,255,.05)}
+ .glow{background:radial-gradient(80% 40% at 50% 30%,rgba(224,176,131,.14),transparent 70%)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
-<nav><div class="in"><a class="logo" href="#top"><i></i>Ouvrio</a><div class="lk"><a href="#comment">Comment ça marche</a><a href="#reforme">Réforme 2027</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="guides/">Guides</a></div><a class="btn" href="#liste">Essai gratuit</a></div></nav>
+<div class="glow" aria-hidden="true"></div>
+<div id="stage" aria-hidden="true"></div>
 
-<header class="band hero" id="top"><div class="in">
- <div>
-  <span class="tag">Pour plombiers, électriciens, maçons, peintres, couvreurs…</span>
-  <h1>Dictez votre devis sur WhatsApp. Il repart chiffré, signé et facturé.</h1>
-  <p class="lead">Ouvrio transforme un message vocal envoyé depuis le chantier en devis professionnel, le fait signer par votre client, encaisse l'acompte et émet la facture électronique obligatoire en septembre 2027. Aucune appli à apprendre.</p>
-  <div class="cta"><a class="btn" href="#liste">Essayer 14 jours gratuitement</a><a class="btn ghost" href="#comment">Voir comment ça marche</a></div>
-  <p class="small">Sans carte bancaire. Sans engagement. Conforme facture électronique via une plateforme agréée.</p>
- </div>
- <div class="phone" aria-label="Démonstration de conversation WhatsApp avec Ouvrio"><div class="scr">
-  <div class="top"><div class="av">O</div><div><b>Ouvrio</b><span>assistant devis et factures</span></div></div>
-  <div class="msgs" id="msgs"></div>
- </div></div>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Ouvrio, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="#e0b083" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 10.5v3M10 8.5v7M12.5 6.5v11M15 8.5v7M17.5 10.5v3" stroke-linecap="round"/></svg>Ouvrio</a>
+ <nav class="lk" aria-label="Sections"><a href="#voix">Comment ça marche</a><a href="#reforme">Réforme 2027</a><a href="#tarifs">Tarifs</a><a href="guides/">Guides</a></nav>
+ <a class="btn" href="#liste">Rejoindre la bêta</a>
 </div></header>
 
-<section class="band" id="comment"><div class="in">
- <h2>Du chantier à l'encaissement, en quatre messages.</h2>
- <p class="lead">Vous parlez comme à un collègue. Ouvrio s'occupe de la paperasse, des prix, des mentions légales et des relances.</p>
- <div class="steps" id="steps"></div>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <span class="pill rv"><span class="dot"></span>Facture électronique obligatoire : <b id="jj">septembre 2027</b></span>
+ <h1 class="rv" style="--d:.08s">Votre voix devient un <em>devis signé.</em></h1>
+ <p class="lead rv" style="--d:.16s">Ouvrio est l'assistant WhatsApp des artisans du bâtiment. Un vocal depuis le chantier, et le devis part chiffré, signé, payé, puis facturé au format électronique.</p>
+ <div class="cta rv" style="--d:.24s"><a class="btn" href="#liste">Bloquer le prix fondateur <span class="ar">→</span></a><a class="btn ghost" href="#voix">Voir comment ça marche</a></div>
+ <div class="scrollhint rv" style="--d:.4s" aria-hidden="true"><i></i>Défiler</div>
 </div></section>
 
-<section class="band dark" id="reforme"><div class="in cd">
+<div class="story" id="voix">
+ <section class="chap" data-m="0"><div class="wrap"><div class="txt rv">
+  <span class="num">01 — Parler</span>
+  <h2>Un vocal, <em>c'est tout.</em></h2>
+  <p class="lead">Depuis le chantier, vous décrivez le travail comme à un collègue. Ouvrio comprend le vocabulaire du métier, les quantités, les fournitures et la main-d'œuvre.</p>
+ </div></div></section>
+ <section class="chap" data-m="1"><div class="wrap"><div class="txt rv">
+  <span class="num">02 — Chiffrer</span>
+  <h2>Le devis se <em>compose seul.</em></h2>
+  <p class="lead">Vos prix, la bonne TVA, les mentions obligatoires. Vous relisez, vous corrigez d'un mot si besoin. Rien ne part sans votre accord.</p>
+ </div></div></section>
+ <section class="chap" data-m="2"><div class="wrap"><div class="txt rv">
+  <span class="num">03 — Signer</span>
+  <h2>Signé, <em>acompte encaissé.</em></h2>
+  <p class="lead">Votre client reçoit un lien, signe en ligne et règle l'acompte par carte ou virement. Les relances partent toutes seules.</p>
+ </div></div></section>
+ <section class="chap" data-m="3"><div class="wrap"><div class="txt rv">
+  <span class="num">04 — Facturer</span>
+  <h2>Facturé, <em>conforme 2027.</em></h2>
+  <p class="lead">La facture électronique est émise au format officiel via une plateforme agréée. Export prêt pour votre comptable.</p>
+ </div></div></section>
+</div>
+
+<section class="sec solid" id="demo"><div class="wrap demo">
  <div>
-  <h2>Le 1er septembre 2027, toutes les TPE devront émettre des factures électroniques.</h2>
-  <p>Depuis septembre 2026, chaque entreprise doit déjà pouvoir recevoir des factures électroniques. En septembre 2027, l'émission devient obligatoire pour les PME, TPE et micro-entreprises, via une plateforme agréée. Un PDF envoyé par mail ne suffira plus.</p>
-  <div class="fines">
-   <div><span>Facture non émise au bon format</span><b>50 € par facture</b></div>
-   <div><span>Pas de plateforme agréée</span><b>500 €</b></div>
-   <div><span>Plafond annuel</span><b>15 000 €</b></div>
+  <div class="sec-head" style="margin-bottom:0">
+   <span class="eyebrow rv">Dans WhatsApp</span>
+   <h2 class="rv">Aucune appli <em>à apprendre.</em></h2>
+   <p class="lead rv">Ouvrio vit dans la messagerie que vous ouvrez déjà cent fois par jour. Exemple de conversation ci-contre.</p>
   </div>
-  <p class="small" style="margin-top:12px">Sources : service-public.gouv.fr et moneyvox.fr, à jour de décembre 2026.</p>
+  <div class="feat rv">
+   <div><span class="n">i</span><span><b>Vocal ou photo</b><p>Un message de 40 secondes ou la photo d'un ancien devis suffit.</p></span></div>
+   <div><span class="n">ii</span><span><b>Vos prix appris</b><p>Chaque correction est retenue pour les devis suivants.</p></span></div>
+   <div><span class="n">iii</span><span><b>Espace web en option</b><p>Retrouvez tous vos documents et exportez-les à tout moment.</p></span></div>
+  </div>
  </div>
- <div>
-  <p class="small">Temps restant avant l'obligation d'émission</p>
-  <div class="cnt" id="cnt"><div><b id="cj">–</b>jours</div><div><b id="cs">–</b>semaines</div></div>
-  <p style="margin-top:18px">Avec Ouvrio, vous êtes conforme dès votre premier devis. Rien à installer, rien à paramétrer.</p>
-  <a class="btn" href="#liste">Être prêt avant l'échéance</a>
+ <div class="phone rv" role="img" aria-label="Exemple de conversation WhatsApp : un vocal devient un devis signé avec acompte"><div class="scr">
+  <div class="top"><div class="av">O</div><div><b>Ouvrio</b><span>en ligne</span></div></div>
+  <div class="msgs" id="msgs"></div>
+ </div></div>
+</div></section>
+
+<div class="hr"></div>
+
+<section class="sec solid" id="reforme"><div class="wrap">
+ <div class="sec-head">
+  <span class="eyebrow rv">Réforme de la facturation</span>
+  <h2 class="rv">Le 1<sup style="font-size:.4em">er</sup> septembre 2027, <em>le PDF ne suffira plus.</em></h2>
+ </div>
+ <div class="reform">
+  <div class="rv">
+   <div class="count"><span id="cj">–</span><small>jours avant l'obligation d'émission pour les TPE</small></div>
+  </div>
+  <div class="rv" style="--d:.1s">
+   <p class="lead">Depuis septembre 2026, chaque entreprise doit pouvoir recevoir des factures électroniques. En septembre 2027, l'émission devient obligatoire pour les PME, TPE et micro-entreprises, via une plateforme agréée.</p>
+   <div class="fines">
+    <div><span>Facture non émise au bon format</span><b>50 € / facture</b></div>
+    <div><span>Pas de plateforme agréée</span><b>500 €</b></div>
+    <div><span>Plafond annuel</span><b>15 000 €</b></div>
+   </div>
+   <p class="small">Sources : service-public.gouv.fr et moneyvox.fr, à jour de décembre 2026. <a href="facture-electronique-artisan-2027/">Lire le guide complet</a></p>
+  </div>
  </div>
 </div></section>
 
-<section class="band" id="tarifs"><div class="in">
- <h2>Un prix d'artisan, pas de logiciel d'entreprise.</h2>
- <p class="lead">14 jours gratuits sur toutes les formules. Prix fondateur réservé aux 1 000 premiers inscrits : −30 % à vie.</p>
- <div class="sw"><input type="checkbox" id="fond" checked style="width:22px;height:22px;accent-color:#ff5a1f"><label for="fond">Afficher le prix fondateur</label></div>
+<div class="hr"></div>
+
+<section class="sec solid" id="tarifs"><div class="wrap">
+ <div class="sec-head">
+  <span class="eyebrow rv">Tarifs</span>
+  <h2 class="rv">Un prix d'artisan, <em>pas d'éditeur.</em></h2>
+  <p class="lead rv">14 jours gratuits sur toutes les formules. Prix fondateur réservé aux 1 000 premiers inscrits : −30 % à vie.</p>
+  <div class="sw rv" role="group" aria-label="Type de prix"><button type="button" id="pf" aria-pressed="true">Prix fondateur</button><button type="button" id="ps" aria-pressed="false">Prix standard</button></div>
+ </div>
  <div class="plans" id="plans"></div>
- <h3 style="margin-top:44px">Combien de temps vous récupérez chaque semaine (estimation)</h3>
- <div class="cmp" id="cmp"></div>
- <p class="small" style="margin-top:10px">Estimation interne pour un artisan qui fait 6 devis et 8 factures par semaine. À confirmer pendant la bêta.</p>
+ <p class="small" style="margin-top:22px">Prix hors taxes, par mois, sans engagement.</p>
 </div></section>
 
-<section class="band" id="faq" style="padding-top:0"><div class="in">
- <h2>Questions fréquentes</h2>
- <div id="faqs"></div>
+<section class="sec solid" id="faq" style="padding-top:0"><div class="wrap faq">
+ <div class="sec-head"><span class="eyebrow rv">Questions</span><h2 class="rv">Ce qu'on <em>nous demande.</em></h2></div>
+ <div id="faqs" class="rv"></div>
 </div></section>
 
-<section class="band wl" id="liste"><div class="in">
- <h2>Rejoignez la bêta et bloquez le prix fondateur.</h2>
- <p>Les premiers accès ouvrent par métier et par région. Vous serez prévenu par SMS ou email.</p>
+<section class="sec solid" id="liste" style="padding-top:0"><div class="wrap"><div class="wl rv">
+ <span class="eyebrow">Bêta privée</span>
+ <h2 style="margin-top:24px">Entrez parmi <em>les premiers.</em></h2>
+ <p class="lead">Les accès ouvrent par métier et par région. Vous serez prévenu par SMS ou email, et le prix fondateur vous reste acquis.</p>
  <form id="f">
   <input id="em" type="text" required placeholder="Email ou téléphone" aria-label="Email ou téléphone" autocomplete="email">
   <select id="mt" aria-label="Votre métier"><option>Plombier chauffagiste</option><option>Électricien</option><option>Maçon</option><option>Peintre</option><option>Couvreur</option><option>Menuisier</option><option>Carreleur</option><option>Autre métier du bâtiment</option></select>
-  <button class="btn" type="submit">Je m'inscris</button>
+  <button class="btn" type="submit">Je m'inscris <span class="ar">→</span></button>
  </form>
- <p id="msg" class="small" style="color:#fff;margin-top:10px">Vos coordonnées servent uniquement à vous prévenir de l'ouverture de la bêta. Désinscription sur simple demande à hello@northweblab.com.</p>
-</div></section>
+ <p id="msg" class="small" role="status">Vos coordonnées servent uniquement à vous prévenir de l'ouverture de la bêta. Désinscription sur simple demande à hello@northweblab.com.</p>
+</div></div></section>
+</main>
 
-<footer><div class="in"><a href="guides/">Guides : facture électronique 2027, TVA travaux, mentions du devis</a><br>Ouvrio est un projet en préparation. Nom et marque à vérifier. Mentions légales, CGV et politique de confidentialité à publier avant lancement.</div></footer>
+<footer><div class="wrap">
+ <div><a class="logo" href="#top" style="color:var(--ink)">Ouvrio</a><p style="margin-top:12px;max-width:52ch">Projet en préparation. Nom et marque à vérifier. Mentions légales, CGV et politique de confidentialité publiées avant lancement.</p></div>
+ <nav aria-label="Guides"><a href="guides/">Guides</a><a href="facture-electronique-artisan-2027/">Facture électronique 2027</a><a href="tva-travaux-renovation/">TVA travaux</a><a href="mentions-obligatoires-devis-batiment/">Mentions du devis</a></nav>
+</div></footer>
 
 <script>
+document.documentElement.classList.add('js');
 {
 const $=i=>document.getElementById(i);
-const wave=Array.from({length:22},(_,i)=>`<s style="height:${6+Math.round(14*Math.abs(Math.sin(i*1.7)))}px"></s>`).join('');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* countdown */
+const d=Math.max(0,Math.ceil((new Date(2027,8,1)-new Date())/864e5));
+$('cj').textContent=d.toLocaleString('fr-FR');$('jj').textContent='J−'+d.toLocaleString('fr-FR');
+
+/* conversation */
+const wave=Array.from({length:22},(_,i)=>`<s style="height:${5+Math.round(15*Math.abs(Math.sin(i*1.7)))}px"></s>`).join('');
 const conv=[
  ['me',`<div class="voice"><span class="pl"></span><div class="wave">${wave}</div><span>0:42</span></div>`],
- ['',`J'ai compris : remplacement chauffe-eau 200 L chez Mme Martin, 12 rue des Lilas. Dépose de l'ancien, groupe de sécurité neuf, 4 h de main-d'œuvre. Je prépare le devis.`],
+ ['',`Compris : remplacement chauffe-eau 200 L chez Mme Martin, 12 rue des Lilas. Dépose, groupe de sécurité neuf, 4 h de main-d'œuvre. Je prépare le devis.`],
  ['',`<div class="doc"><b>Devis D-2027-118</b><table><tr><td>Chauffe-eau 200 L</td><td>689 €</td></tr><tr><td>Groupe de sécurité</td><td>48 €</td></tr><tr><td>Main-d'œuvre 4 h</td><td>240 €</td></tr><tr><td><b>Total TTC (TVA 10 %)</b></td><td><b>1 074,70 €</b></td></tr></table></div>Je l'envoie à Mme Martin avec un acompte de 30 % ?`],
  ['me','Oui vas-y'],
- ['',`<span class="ok">Signé par Mme Martin. Acompte de 322,41 € reçu.</span> Je prépare la facture électronique dès que vous me dites que le chantier est fini.`]
+ ['',`<span class="ok">Signé par Mme Martin. Acompte de 322,41 € reçu.</span> Je prépare la facture électronique dès que le chantier est fini.`]
 ];
-const box=$('msgs');
-box.innerHTML=conv.map(([w,h])=>`<div class="m ${w}">${h}</div>`).join('');
-const ms=[...box.children];let k=0;
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tick(){ if(red){ms.forEach(m=>m.classList.add('on'));return}
- if(k<ms.length){ms[k++].classList.add('on');setTimeout(tick,1400)}else{setTimeout(()=>{ms.forEach(m=>m.classList.remove('on'));k=0;setTimeout(tick,600)},4000)} }
-tick();
+const box=$('msgs');box.innerHTML=conv.map(([w,h])=>`<div class="m ${w}">${h}</div>`).join('');
+const ms=[...box.children];let k=0,started=false;
+function tick(){if(red){ms.forEach(m=>m.classList.add('on'));return}
+ if(k<ms.length){ms[k++].classList.add('on');setTimeout(tick,1500)}else{setTimeout(()=>{ms.forEach(m=>m.classList.remove('on'));k=0;setTimeout(tick,700)},4500)}}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;tick();o.disconnect()}}).observe(box);
 
-const steps=[
- ['Parlez','Envoyez un vocal ou une photo depuis le chantier. Ouvrio comprend les termes du métier.'],
- ['Validez','Le devis arrive chiffré avec vos prix, vos mentions légales et la bonne TVA. Un mot pour corriger.'],
- ['Faites signer','Votre client signe en ligne et paie l\'acompte par carte ou virement. Relances automatiques.'],
- ['Encaissez','La facture électronique part au bon format via une plateforme agréée. Export prêt pour votre comptable.']
-];
-$('steps').innerHTML=steps.map(([t,d],i)=>`<div class="step"><em>${i+1}</em><h3>${t}</h3><p>${d}</p></div>`).join('');
-
+/* pricing */
 const plans=[
  ['Solo',29,'Pour démarrer seul',['Devis et factures illimités par vocal','Facture électronique conforme','Signature en ligne de vos clients','Relances automatiques'],0],
- ['Pro',59,'Le plus choisi par les artisans établis',['Tout Solo','Acomptes et paiements en ligne','Votre bibliothèque de prix apprise automatiquement','Suivi de rentabilité par chantier','Export comptable'],1],
+ ['Pro',59,'Pour les artisans établis',['Tout Solo','Acomptes et paiements en ligne','Bibliothèque de prix apprise','Suivi de rentabilité par chantier','Export comptable'],1],
  ['Équipe',119,'Jusqu\'à 5 personnes',['Tout Pro','Devis par les chefs de chantier','Planning des interventions','Support prioritaire au téléphone'],0]
 ];
-function drawPlans(){const f=$('fond').checked;
- $('plans').innerHTML=plans.map(([n,p,s,l,h])=>{const v=f?Math.round(p*0.7):p;
- return `<div class="plan ${h?'hl':''}"><h3>${n}</h3><p class="small">${s}</p><div class="price">${v} €<small> HT / mois</small></div>${f?`<p class="small" style="margin:6px 0 0"><s>${p} €</s> prix fondateur</p>`:''}<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${h?'':'ghost'}" href="#liste">Essayer ${n}</a></div>`}).join('')}
-$('fond').addEventListener('change',drawPlans);drawPlans();
+let fond=true;
+function drawPlans(){$('plans').innerHTML=plans.map(([n,p,s,l,h],i)=>{const v=fond?Math.round(p*0.7):p;
+ return `<article class="plan ${h?'hl':''}">${h?'<span class="tg">Recommandé</span>':''}<h3>${n}</h3><p class="s">${s}</p><div class="price">${v} €<small>HT / mois</small></div><div class="was">${fond?`<s>${p} €</s> au prix standard`:''}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${h?'':'ghost'}" href="#liste">Essayer ${n}</a></article>`}).join('');
+ $('pf').setAttribute('aria-pressed',fond);$('ps').setAttribute('aria-pressed',!fond)}
+$('pf').onclick=()=>{fond=true;drawPlans()};$('ps').onclick=()=>{fond=false;drawPlans()};drawPlans();
 
-const cmp=[['Méthode actuelle (Word, Excel, papier)',100,'6 h 30',1],['Logiciel classique',55,'3 h 30',1],['Ouvrio par WhatsApp',20,'1 h 20',0]];
-$('cmp').innerHTML=cmp.map(([n,w,t,g])=>`<div class="row"><span>${n}</span><div class="bar ${g?'g':''}"><span style="width:${w}%">${t}</span></div></div>`).join('');
-
+/* faq */
 const faqs=[
  ['Est-ce que je dois installer une application ?','Non. Tout se fait dans WhatsApp, que vous utilisez déjà. Un espace web vous permet de retrouver vos documents si besoin.'],
  ['Mes factures seront-elles conformes à la réforme ?','Oui. Ouvrio émet les factures au format électronique officiel et les transmet via une plateforme agréée partenaire, comme l\'exige la loi à partir de septembre 2027.'],
@@ -209,20 +355,140 @@ const faqs=[
 ];
 $('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-function cd(){const t=new Date(2027,8,1),n=new Date(),d=Math.max(0,Math.ceil((t-n)/864e5));$('cj').textContent=d.toLocaleString('fr-FR');$('cs').textContent=Math.floor(d/7)}
-cd();
-
+/* waitlist (FormSubmit) */
 $('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('f').querySelector('button');b.disabled=true;$('msg').textContent='Envoi…';
  const data={contact:$('em').value,metier:$('mt').value,_subject:'Ouvrio : nouvelle inscription bêta',_template:'table',_captcha:'false',_url:'https://badslayy-cpu.github.io/ouvrio-site/'};
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
  try{const r=await fetch('https://formsubmit.co/ajax/hello@northweblab.com',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
   clearTimeout(tm);if(!r.ok)throw 0;$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('f').reset();b.disabled=false}
  catch(_){clearTimeout(tm);const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/hello@northweblab.com';
-  Object.entries({...data,_next:location.href.split('#')[0]+'#merci'}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)});
+  Object.entries({...data,_next:'https://badslayy-cpu.github.io/ouvrio-site/#merci'}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)});
   document.body.appendChild(f);f.submit()}});
 if(location.hash==='#merci'){$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('liste').scrollIntoView()}
+
+/* ===== 3D stage : une onde vocale en métal qui devient un devis ===== */
+const stage=$('stage'),cv=document.createElement('canvas');
+const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'});
+if(gl){stage.appendChild(cv);
+const N=144;
+// rng
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const pA=[],sA=[],pB=[],sB=[],seed=[];
+// layout A : anneau d'onde vocale
+for(let i=0;i<N;i++){const a=i/N*Math.PI*2,h=.18+1.05*Math.pow(Math.abs(Math.sin(i*.31)*Math.cos(i*.083+1)),1.4);
+ pA.push(Math.cos(a)*1.75,0,Math.sin(a)*1.75);sA.push(.034,h,.034);seed.push(rnd())}
+// layout B : feuille de devis (lignes de texte)
+const rows=[[.9],[.5,.35],[],[1.1,.3],[.8,.42,.3],[1.0,.55],[.6,.3,.4],[],[.7,.6],[.85,.5],[.5,.3,.6],[],[.45,.5],[1.3],[],[.6,.25]];
+const W=2.2,H=2.9,top=1.2;let idx=0;
+rows.forEach((r,ri)=>{let x=-W/2+.25;const y=top-ri*.16;r.forEach((w,wi)=>{
+ const right=(ri===13||ri===15);const xx=right?W/2-.25-w+ (wi?0:0):x;
+ if(idx<N){pB.push(xx+w/2,y,.02);sB.push(w,ri===0?.07:.035,.02);idx++}x+=w+.08})});
+// reste : petites marques de signature / tampon en bas à droite
+const rest=N-idx;for(let j=0;idx<N;j++,idx++){const t=j/rest;
+ pB.push(-.85+t*.75,-1.13+.09*Math.sin(t*15)*Math.sin(t*3.1),.025);sB.push(.028,.028,.02)}
+// plaque de la feuille : instance supplémentaire
+pA.push(0,0,0);sA.push(0,0,0);pB.push(0,-.05,-.03);sB.push(W,H,.012);seed.push(2);
+const M=N+1;
+const box=new Float32Array([
+// pos, normal
+-.5,-.5,.5,0,0,1,.5,-.5,.5,0,0,1,.5,.5,.5,0,0,1,-.5,-.5,.5,0,0,1,.5,.5,.5,0,0,1,-.5,.5,.5,0,0,1,
+.5,-.5,-.5,0,0,-1,-.5,-.5,-.5,0,0,-1,-.5,.5,-.5,0,0,-1,.5,-.5,-.5,0,0,-1,-.5,.5,-.5,0,0,-1,.5,.5,-.5,0,0,-1,
+-.5,.5,.5,0,1,0,.5,.5,.5,0,1,0,.5,.5,-.5,0,1,0,-.5,.5,.5,0,1,0,.5,.5,-.5,0,1,0,-.5,.5,-.5,0,1,0,
+-.5,-.5,-.5,0,-1,0,.5,-.5,-.5,0,-1,0,.5,-.5,.5,0,-1,0,-.5,-.5,-.5,0,-1,0,.5,-.5,.5,0,-1,0,-.5,-.5,.5,0,-1,0,
+.5,-.5,.5,1,0,0,.5,-.5,-.5,1,0,0,.5,.5,-.5,1,0,0,.5,-.5,.5,1,0,0,.5,.5,-.5,1,0,0,.5,.5,.5,1,0,0,
+-.5,-.5,-.5,-1,0,0,-.5,-.5,.5,-1,0,0,-.5,.5,.5,-1,0,0,-.5,-.5,-.5,-1,0,0,-.5,.5,.5,-1,0,0,-.5,.5,-.5,-1,0,0]);
+const vs=`#version 300 es
+layout(location=0)in vec3 p;layout(location=1)in vec3 n;
+layout(location=2)in vec3 pa;layout(location=3)in vec3 sa;layout(location=4)in vec3 pb;layout(location=5)in vec3 sb;layout(location=6)in float sd;
+uniform mat4 P;uniform mat4 V;uniform float m,t,sig,fly;uniform vec2 off;
+out vec3 vn,vw;out float vs,vk,vg;
+mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0,-s,0,1,0,s,0,c);}
+mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}
+void main(){
+ float k=sd>1.5?smoothstep(.35,1.,m):smoothstep(sd*.45,sd*.45+.55,m);
+ vec3 s=sa;s.y*=.55+.45*sin(t*2.2+sd*31.)*(1.-k);
+ vec3 lp=mix(pa,pb,k)+vec3(0,sin(t*1.3+sd*9.)*.04*(1.-k),0);
+ vec3 sc=mix(s,sb,k);
+ // éparpillement en milieu de transition
+ float mid=sin(k*3.14159)*(sd>1.5?0.:1.);
+ lp+=vec3(sin(sd*71.),cos(sd*53.),sin(sd*97.))*.5*mid;
+ vec3 w=p*sc;
+ mat3 R=ry(mix(t*.12,-.38+sin(t*.4)*.05,smoothstep(0.,1.,m)) + off.y)*rx(mix(.42,.08,smoothstep(0.,1.,m))+off.x*.3);
+ vec3 wp=R*(w+lp);
+ wp.y+=fly*.15;wp.z+=fly*.9;
+ vw=wp;vn=R*n;vs=sd;vk=k;vg=sig;
+ gl_Position=P*V*vec4(wp,1);
+}`;
+const fs=`#version 300 es
+precision highp float;in vec3 vn,vw;in float vs,vk,vg;uniform vec3 cam;out vec4 o;
+void main(){
+ vec3 N=normalize(vn),Vd=normalize(cam-vw),L=normalize(vec3(-.6,.9,.7)),L2=normalize(vec3(.8,-.2,.4));
+ vec3 cu=vec3(.88,.69,.51),ch=vec3(.93,.9,.86);
+ vec3 base=mix(ch,cu,step(.62,fract(vs*7.13)));
+ float plate=step(1.5,vs);
+ // signature : balayage cuivré
+ float sw=smoothstep(vg-.25,vg,1.-fract(vs*3.7))*(1.-plate)*vk;
+ base=mix(base,vec3(1.,.78,.55),sw*.8);
+ vec3 R=reflect(-Vd,N);
+ float env=smoothstep(-.3,1.,R.y);
+ vec3 envc=mix(vec3(.05,.05,.06),vec3(1.,.93,.84),env)+vec3(.9,.55,.3)*pow(max(dot(R,L2),0.),6.)*.6;
+ float dif=max(dot(N,L),0.)*.6+.25;
+ float spec=pow(max(dot(N,normalize(L+Vd)),0.),48.);
+ float fr=pow(1.-max(dot(N,Vd),0.),3.);
+ vec3 c=base*(dif*.45+envc*.75)+spec*vec3(1.,.95,.9)+fr*cu*.6;
+ vec3 pc=vec3(.075,.078,.085)+fr*vec3(.5,.38,.28)*.8+spec*.15;
+ c=mix(c,pc,plate);
+ o=vec4(c,1);
+}`;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,box,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);
+gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+[[pA,2,3],[sA,3,3],[pB,4,3],[sB,5,3],[seed,6,1]].forEach(([a,l,s])=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(l,1)});
+const U=n=>gl.getUniformLocation(pr,n);const uP=U('P'),uV=U('V'),um=U('m'),ut=U('t'),usig=U('sig'),ufly=U('fly'),uoff=U('off'),ucam=U('cam');
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
+let w=0,h=0,mob=false;
+function resize(){const dpr=Math.min(devicePixelRatio||1,1.75);w=innerWidth;h=innerHeight;mob=w<900;cv.width=w*dpr;cv.height=h*dpr;gl.viewport(0,0,cv.width,cv.height)}
+addEventListener('resize',resize);resize();
+function persp(f,a,n,fa){const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0])}
+let px=0,py=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=(e.clientY/h-.5)*.4;ty=(e.clientX/w-.5)*.5},{passive:true});
+// progression du scroll
+const chaps=[...document.querySelectorAll('.chap')],story=document.querySelector('.story'),demo=$('demo');
+let cm=0,csig=0,cfly=0,vis=true;
+function targets(){const vh=innerHeight;let m=0,sig=0,fly=0;
+ const hero=document.querySelector('.hero').getBoundingClientRect();
+ const c1=chaps[1].getBoundingClientRect(),c2=chaps[2].getBoundingClientRect(),c3=chaps[3].getBoundingClientRect();
+ m=Math.min(1,Math.max(0,(vh*.9-c1.top)/(vh*.9)));
+ sig=Math.min(1.3,Math.max(0,(vh*.9-c2.top)/(vh*.7))*1.3);
+ fly=Math.min(1,Math.max(0,(vh*.6-c3.bottom)/(vh*.6)));
+ const dr=demo.getBoundingClientRect();const op=Math.min(1,Math.max(0,dr.top/(vh*.7)));
+ stage.style.opacity=op;vis=op>0.01;
+ return[m,sig,fly]}
+let t0=performance.now(),last=0,on=true;
+document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)requestAnimationFrame(frame)});
+function frame(now){if(!on)return;
+ const [m,sig,fly]=targets();
+ const e=red?1:.08;cm+=(m-cm)*e;csig+=(sig-csig)*e;cfly+=(fly-cfly)*e;px+=(tx-px)*.05;py+=(ty-py)*.05;
+ if(vis){
+ const t=red?4:(now-t0)/1000;
+ const asp=w/h,fov=mob?.75:.6;
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const P=persp(fov,asp,.1,50);
+ // décalage du sujet : à droite sur bureau, en haut sur mobile
+ const ox=mob?0:1.55*Math.min(1.25,asp/1.6),oy=mob?2.25-cm*.7:0,dist=mob?11:7.4;
+ const V=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,ox,oy,-dist,1]);
+ gl.uniformMatrix4fv(uP,false,P);gl.uniformMatrix4fv(uV,false,V);
+ gl.uniform1f(um,cm);gl.uniform1f(ut,t);gl.uniform1f(usig,csig);gl.uniform1f(ufly,cfly);gl.uniform2f(uoff,px,py);gl.uniform3f(ucam,-ox,-oy,dist);
+ gl.drawArraysInstanced(gl.TRIANGLES,0,36,M);}
+ if(!red||Math.abs(m-cm)+Math.abs(sig-csig)>.001)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if(red)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+}
 }
 </script>
-
 </body>
 </html>

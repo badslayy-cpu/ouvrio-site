@@ -199,7 +199,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
  <span class="pill rv"><span class="dot"></span>Facture électronique obligatoire : <b id="jj">septembre 2027</b></span>
  <h1 class="rv" style="--d:.08s">Votre voix devient un <em>devis signé.</em></h1>
  <p class="lead rv" style="--d:.16s">Ouvrio est l'assistant WhatsApp des artisans du bâtiment. Un vocal depuis le chantier, et le devis part chiffré, signé, payé, puis facturé au format électronique.</p>
- <div class="cta rv" style="--d:.24s"><a class="btn" href="#liste">Bloquer le prix fondateur <span class="ar">→</span></a><a class="btn ghost" href="#voix">Voir comment ça marche</a></div>
+ <div class="cta rv" style="--d:.24s"><a class="btn" href="#tarifs">Bloquer le prix fondateur <span class="ar">→</span></a><a class="btn ghost" href="#voix">Voir comment ça marche</a></div>
  <div class="scrollhint rv" style="--d:.4s" aria-hidden="true"><i></i>Défiler</div>
 </div></section>
 
@@ -274,11 +274,11 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
  <div class="sec-head">
   <span class="eyebrow rv">Tarifs</span>
   <h2 class="rv">Un prix d'artisan, <em>pas d'éditeur.</em></h2>
-  <p class="lead rv">14 jours gratuits sur toutes les formules. Prix fondateur réservé aux 1 000 premiers inscrits : −30 % à vie.</p>
+  <p class="lead rv">Précommande ouverte : bloquez le prix fondateur dès aujourd'hui, −30 % à vie, réservé aux 1 000 premiers.</p>
   <div class="sw rv" role="group" aria-label="Type de prix"><button type="button" id="pf" aria-pressed="true">Prix fondateur</button><button type="button" id="ps" aria-pressed="false">Prix standard</button></div>
  </div>
  <div class="plans" id="plans"></div>
- <p class="small" style="margin-top:22px">Prix hors taxes, par mois, sans engagement.</p>
+ <p class="small" style="margin-top:22px">Prix hors taxes, par mois, sans engagement. <b>Précommande</b> : votre abonnement démarre au paiement et votre accès ouvre avec la bêta, par métier et par région. Tant que votre accès n'est pas ouvert, remboursement intégral sur simple demande à hello@northweblab.com. Paiement sécurisé par Polar, revendeur agréé qui émet votre facture.</p>
 </div></section>
 
 <section class="sec solid" id="faq" style="padding-top:0"><div class="wrap faq">
@@ -341,7 +341,7 @@ const plans=[
 ];
 let fond=true;
 function drawPlans(){$('plans').innerHTML=plans.map(([n,p,s,l,h],i)=>{const v=fond?Math.round(p*0.7):p;
- return `<article class="plan ${h?'hl':''}">${h?'<span class="tg">Recommandé</span>':''}<h3>${n}</h3><p class="s">${s}</p><div class="price">${v} €<small>HT / mois</small></div><div class="was">${fond?`<s>${p} €</s> au prix standard`:''}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${h?'':'ghost'}" href="#liste">Essayer ${n}</a></article>`}).join('');
+ return `<article class="plan ${h?'hl':''}">${h?'<span class="tg">Recommandé</span>':''}<h3>${n}</h3><p class="s">${s}</p><div class="price">${v} €<small>HT / mois</small></div><div class="was">${fond?`<s>${p} €</s> au prix standard`:''}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${h?'':'ghost'}" href="https://buy.polar.sh/polar_cl_enHO5IqUZGRttolLQbweioyTeYpq2dp7W2bzH2IWcFX" rel="noopener">Précommander ${n}</a></article>`}).join('');
  $('pf').setAttribute('aria-pressed',fond);$('ps').setAttribute('aria-pressed',!fond)}
 $('pf').onclick=()=>{fond=true;drawPlans()};$('ps').onclick=()=>{fond=false;drawPlans()};drawPlans();
 
@@ -351,7 +351,7 @@ const faqs=[
  ['Mes factures seront-elles conformes à la réforme ?','Oui. Ouvrio émet les factures au format électronique officiel et les transmet via une plateforme agréée partenaire, comme l\'exige la loi à partir de septembre 2027.'],
  ['Et si l\'IA se trompe dans un prix ?','Rien ne part sans votre validation. Vous relisez le devis, vous corrigez d\'un mot, et Ouvrio retient vos prix pour les fois suivantes.'],
  ['Je peux importer mes anciens clients et mes prix ?','Oui, envoyez un fichier Excel ou une photo de votre ancien devis, Ouvrio s\'en charge.'],
- ['Que se passe-t-il après les 14 jours ?','Vous choisissez une formule ou vous arrêtez. Vous pouvez exporter tous vos documents à tout moment.']
+ ['Comment marche la précommande ?','Vous payez le premier mois au prix fondateur, qui vous reste acquis à vie. Votre accès ouvre avec la bêta, par métier et par région. Tant qu\'il n\'est pas ouvert, vous êtes remboursé intégralement sur simple demande. Sans engagement : vous arrêtez quand vous voulez et vous gardez l\'export de vos documents.']
 ];
 $('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
@@ -364,7 +364,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('f').que
  catch(_){clearTimeout(tm);const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/hello@northweblab.com';
   Object.entries({...data,_next:'https://badslayy-cpu.github.io/ouvrio-site/#merci'}).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)});
   document.body.appendChild(f);f.submit()}});
-if(location.hash==='#merci'){$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('liste').scrollIntoView()}
+if(/abonnement=ok/.test(location.search)){$('msg').textContent='Merci pour votre précommande ! Votre prix fondateur est bloqué. On vous écrit dès l\'ouverture de votre accès.';$('liste').scrollIntoView()}else if(location.hash==='#merci'){$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('liste').scrollIntoView()}
 
 /* ===== 3D stage : une onde vocale en métal qui devient un devis ===== */
 const stage=$('stage'),cv=document.createElement('canvas');

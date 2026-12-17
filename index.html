@@ -213,7 +213,7 @@ function cd(){const t=new Date(2027,8,1),n=new Date(),d=Math.max(0,Math.ceil((t-
 cd();
 
 $('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('f').querySelector('button');b.disabled=true;$('msg').textContent='Envoi…';
- const data={contact:$('em').value,metier:$('mt').value,_subject:'Ouvrio : nouvelle inscription bêta',_template:'table',_captcha:'false'};
+ const data={contact:$('em').value,metier:$('mt').value,_subject:'Ouvrio : nouvelle inscription bêta',_template:'table',_captcha:'false',_url:'https://badslayy-cpu.github.io/ouvrio-site/'};
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
  try{const r=await fetch('https://formsubmit.co/ajax/hello@northweblab.com',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
   clearTimeout(tm);if(!r.ok)throw 0;$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('f').reset();b.disabled=false}

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ouvrio</title><p id="s">…</p>
+<script>
+// Helper: hands one of our own demo videos to the Ouvrio tab that opened this page (Pinterest / YouTube upload).
+const q=new URLSearchParams(location.search),f=q.get('f')||'',o=q.get('o')||'';
+const OK=['https://fr.pinterest.com','https://www.pinterest.com','https://www.pinterest.fr','https://studio.youtube.com','https://www.youtube.com'];
+if(/^[a-z0-9-]+\.mp4$/.test(f)&&OK.includes(o)&&window.opener){fetch(f).then(r=>r.arrayBuffer()).then(b=>{window.opener.postMessage({ouvrioVideo:f,buf:b},o,[b]);document.getElementById('s').textContent='ok';setTimeout(()=>window.close(),1500)})}
+else document.getElementById('s').textContent='rien à faire';
+</script>

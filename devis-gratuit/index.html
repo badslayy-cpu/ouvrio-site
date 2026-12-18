@@ -26,15 +26,20 @@ label{display:block;font-size:13px;color:var(--mut);margin:0 0 10px}input,select
 .cap{margin-top:22px}.cap form{display:flex;gap:8px;flex-wrap:wrap}.cap input{flex:1;min-width:200px;margin:0}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.paper{position:static}}
 @media print{body{background:#fff}nav,footer,.no-print{display:none!important}main{max-width:none;padding:0}.grid{display:block}.paper{box-shadow:none;border-radius:0;padding:0;position:static}@page{size:A4;margin:14mm}}
+.dic{border-color:rgba(224,176,131,.45);background:linear-gradient(180deg,rgba(224,176,131,.09),transparent)}.dic textarea{min-height:92px;resize:vertical}.mic{display:inline-flex;gap:10px;align-items:center;background:var(--cu);color:#0b0b0c;font-weight:700}.mic.on{animation:pu 1.2s infinite}@keyframes pu{50%{box-shadow:0 0 0 8px rgba(224,176,131,.25)}}.dic .hint{font-size:13px;color:var(--mut);margin:4px 0 12px}
 </style><meta property="og:image" content="https://ouvrio.github.io/img/pins/pin-devis-gratuit.png"><meta name="twitter:card" content="summary_large_image"></head><body>
 <nav class="no-print"><a class="logo" href="../">Ouvrio</a><a href="../guides/">Guides</a><a class="cta" href="../#liste">Essai gratuit</a></nav>
 <main>
 <div class="no-print"><p class="src">Outil gratuit · aucune inscription · vos données restent dans votre navigateur</p>
 <h1>Modèle de devis gratuit pour artisan, <em style="color:var(--cu)">prêt en 2 minutes.</em></h1>
-<p class="lead">Remplissez, l'aperçu se met à jour, téléchargez le PDF. Les mentions obligatoires du bâtiment sont déjà incluses : SIRET, assurance décennale, TVA 5,5 / 10 / 20 %, acompte, validité, « bon pour accord ».</p></div>
+<p class="lead">Dictez-le à voix haute ou remplissez-le, l'aperçu se met à jour, téléchargez le PDF. Les mentions obligatoires du bâtiment sont déjà incluses : SIRET, assurance décennale, TVA 5,5 / 10 / 20 %, acompte, validité, « bon pour accord ».</p></div>
 <div class="grid">
 <div class="no-print">
 <form id="f" class="no-print" autocomplete="on" onsubmit="return false">
+<fieldset class="dic" id="dicter"><legend>Nouveau · dictez votre devis</legend>
+<p class="hint">Appuyez sur le micro et parlez comme sur le chantier, une prestation après l'autre, avec son prix. Exemple : <i>« dépose de l'ancienne baignoire 150 euros, pose de 8 mètres carrés de faïence à 45 euros le mètre carré, 6 heures de main d'œuvre à 50 euros de l'heure, TVA 10 %, acompte 30 %, pour madame Durand »</i>.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px"><button type="button" class="btn mic" id="mic">🎙 Dicter</button><button type="button" class="btn gh" id="dfill">Remplir le devis</button></p>
+<label>Ce que vous avez dit (modifiable, ou tapez / utilisez la dictée du clavier)<textarea id="dtxt" placeholder="pose de 12 mètres carrés de carrelage à 45 euros le mètre carré…"></textarea></label><p class="hint" id="dmsg"></p></fieldset>
 <fieldset><legend>Votre entreprise</legend>
 <label>Nom ou raison sociale<input name="e_nom" placeholder="Plomberie Martin"></label>
 <label>Métier<input name="e_metier" placeholder="Plombier-chauffagiste"></label>
@@ -110,6 +115,42 @@ window.addEventListener('afterprint',()=>{document.getElementById('offre').class
 document.getElementById('cap').addEventListener('submit',async ev=>{ev.preventDefault();ev.stopPropagation();const m=document.getElementById('capmsg'),em=ev.target.email.value;m.textContent='Envoi…';
 try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);await fetch('https://formsubmit.co/ajax/hello@northweblab.com',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:em,source:'devis-gratuit',_subject:'Ouvrio : inscription bêta (outil devis)',_template:'table',_captcha:'false'})});}catch(_){}
 m.textContent="C'est noté ! Nous vous écrivons dès l'ouverture de la bêta.";ev.target.reset()});
+function ovParse(raw){
+const W={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,quinze:15,vingt:20,trente:30,cinquante:50,cent:100};
+let s=' '+String(raw||'').replace(/\u00a0/g,' ').replace(/(\d) (?=\d{3}\b)/g,'$1').replace(/\b(un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quinze|vingt|trente|cinquante|cent)\b(?=\s+(?:m(?:è|e)tres?|heures?|jours?|unit|pi(?:è|e)ces?|forfaits?|ml|m2|m²|h\b|j\b))/gi,m=>W[m.toLowerCase()])+' ';
+const out={lines:[]};const N='(\\d+(?:[.,]\\d+)?)';const num=x=>parseFloat(String(x).replace(',','.'));
+s=s.replace(new RegExp('\\btva\\s*(?:à|a|de)?\\s*'+N+'\\s*(?:%|pour ?cent)','gi'),(m,v)=>{v=num(v);if([20,10,5.5].includes(v))out.tva=String(v/100);return ' '});
+s=s.replace(new RegExp('\\bacompte\\s*(?:de)?\\s*'+N+'\\s*(?:%|pour ?cent)','gi'),(m,v)=>{v=num(v);if([0,30,40,50].includes(v))out.acompte=String(v/100);return ' '});
+s=s.replace(/\b(?:pour|client(?:e)?)\s*:?\s*((?:madame|monsieur|mme|m\.|mr|mademoiselle)\s+[a-zà-ÿ'-]+)/i,(m,c)=>{out.client=c.replace(/^madame/i,'Mme').replace(/^monsieur|^mr/i,'M.').replace(/\s(\S)/,(x,y)=>' '+y.toUpperCase());return ' '});
+const U='(?:chacune?\\b|(?:(?:le|la|les|l\'|du|de la|de l\'|par|au|à la|à l\'|a la|a l\'|chaque|pour chaque)\\s*)?(?:m(?:è|e)tres? carr(?:é|e)s?|m²|m2|m(?:è|e)tres? lin(?:é|e)aires?|ml|m(?:è|e)tres?|heures?|h\\b|jours?|journ(?:é|e)es?|unit(?:é|e)s?|pi(?:è|e)ces?|u\\b))';
+const PR=new RegExp('(\\b(?:à|a|au|pour|de)\\s+)?'+N+'\\s*(?:€|euros?\\b|eur\\b)(?:\\s*(?:ht|hors taxes?))?(\\s*'+U+')?','gi');
+let last=0,m;
+while((m=PR.exec(s))){let seg=s.slice(last,m.index);last=PR.lastIndex;const p=num(m[2]);const per=!!m[3]||/^(à|a|au)\s/i.test(m[1]||'');
+ let q=1,u='forfait';
+ const QU=new RegExp(N+'\\s*(m(?:è|e)tres? carr(?:é|e)s?|m²|m2|m(?:è|e)tres? lin(?:é|e)aires?|ml|m(?:è|e)tres?|m\\b|heures?|h\\b|jours?|journ(?:é|e)es?|j\\b|unit(?:é|e)s?|pi(?:è|e)ces?|u\\b|x\\b|fois\\b)','i');
+ const qm=seg.match(QU);
+ if(qm){q=num(qm[1]);const w=qm[2].toLowerCase();u=/carr|²|m2/.test(w)?'m²':/lin|^ml/.test(w)?'ml':/^m/.test(w)?'ml':/^h/.test(w)?'h':/^j/.test(w)?'j':'u';seg=seg.replace(qm[0],' ')}
+ else{const q2=seg.match(/(?:^|\s)(\d+)\s+(?=[a-zà-ÿ])/i);if(q2&&per){q=num(q2[1]);u='u';seg=seg.replace(q2[0],' ')}else if(per){u='u'}}
+ let l=seg.replace(/\b(ensuite|puis|plus|et aussi|ligne suivante|apr(?:è|e)s|alors)\b/gi,' ').replace(/\s+/g,' ').trim()
+  .replace(/^(et|,|\.|;)\s*/i,'').replace(/\s+(de|d'|des|du|à|a|au|pour|et|,)$/i,'').replace(/^(de|d'|des|du)\s+/i,'').replace(/\s+de\s+de\s+/i,' de ').replace(/\b(de|d')\s+(?=(de|d')\b)/gi,'').trim();
+ l=l.replace(/\s+(de|d')\s*$/i,'').replace(/(\S)\s+de\s+(?=\S)/,(x,a)=>x);
+ out.lines.push({l:l?l[0].toUpperCase()+l.slice(1):'Prestation',q,u,p:per?p:Math.round(p/q*100)/100});
+}
+const rest=s.slice(last).replace(/\s+/g,' ').trim();if(rest.length>2)out.rest=rest;
+return out}
+(function(){const b=document.getElementById('mic'),T=document.getElementById('dtxt'),M=document.getElementById('dmsg');
+function fill(){const r=ovParse(T.value);if(!r.lines.length){M.textContent="Je n'ai trouvé aucun prix. Dites chaque prestation suivie de son prix en euros.";return}
+[...L.children].forEach(x=>x.remove());r.lines.forEach(addLine);if(r.tva&&f.tva)f.tva.value=r.tva;if(r.acompte&&f.acompte)f.acompte.value=r.acompte;if(r.client)f.c_nom.value=r.client;render();
+M.textContent=r.lines.length+' ligne'+(r.lines.length>1?'s':'')+' ajoutée'+(r.lines.length>1?'s':'')+'. Vérifiez l\'aperçu, puis téléchargez le PDF.'+(r.rest?' Non compris : « '+r.rest.slice(0,80)+' »':'')}
+document.getElementById('dfill').onclick=fill;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){b.onclick=()=>{T.focus();M.textContent="Votre navigateur ne gère pas la dictée ici : touchez la zone de texte puis le micro de votre clavier (iPhone, Android), ou ouvrez la page dans Chrome."};return}
+let rec=null,base='';b.onclick=()=>{if(rec){rec.stop();return}
+rec=new SR();rec.lang='fr-FR';rec.continuous=true;rec.interimResults=true;base=T.value?T.value.trim()+' ':'';
+rec.onresult=ev=>{let t='';for(const x of ev.results)t+=x[0].transcript+' ';T.value=base+t.trim()};
+rec.onerror=ev=>{M.textContent=ev.error==='not-allowed'?"Autorisez le micro pour dicter, ou tapez votre devis.":"Dictée interrompue ("+ev.error+")."};
+rec.onend=()=>{b.classList.remove('on');b.textContent='🎙 Dicter';rec=null;if(T.value.trim())fill()};
+rec.start();b.classList.add('on');b.textContent='■ Terminer';M.textContent='Je vous écoute… appuyez sur Terminer quand vous avez fini.'}})();
 render();
 </script>
 </body></html>

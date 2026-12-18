@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ouvrio : devis et factures par WhatsApp pour artisans</title>
@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ouvrio.github.io/">
 <meta property="og:title" content="Ouvrio : votre voix devient un devis signé">
 <meta property="og:description" content="L'assistant WhatsApp des artisans du bâtiment : vocal, devis, signature, acompte et facture électronique 2027.">
-<meta name="theme-color" content="#07080a">
+<meta property="og:image" content="https://ouvrio.github.io/img/logo-ouvrio.png"><meta property="og:site_name" content="Ouvrio"><meta name="theme-color" content="#07080a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -195,6 +195,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;filter:none}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ouvrio.github.io/#org","name":"Ouvrio","url":"https://ouvrio.github.io/","logo":"https://ouvrio.github.io/img/logo-ouvrio.png","email":"ouvrio@proton.me"},{"@type":"WebSite","@id":"https://ouvrio.github.io/#site","name":"Ouvrio","url":"https://ouvrio.github.io/","publisher":{"@id":"https://ouvrio.github.io/#org"},"inLanguage":"fr-FR"}]}</script>
 </head>
 <body><a href="pro/?ref=home-bar" style="display:block;text-align:center;background:#e0b083;color:#0b0b0c;font:600 14px/1.4 Manrope,sans-serif;padding:10px 16px;text-decoration:none;position:fixed;left:0;right:0;bottom:0;z-index:90;box-shadow:0 -6px 20px rgba(0,0,0,.35)">Nouveau, disponible aujourd'hui : Ouvrio Pro, vos devis signés en ligne par le client. 9 € le 1er mois →</a>
 <div class="glow" aria-hidden="true"></div>
@@ -409,31 +410,68 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('f').que
   document.body.appendChild(f);f.submit()}});
 if(/abonnement=ok/.test(location.search)){$('msg').textContent='Merci pour votre précommande ! Votre prix fondateur est bloqué. On vous écrit dès l\'ouverture de votre accès.';$('liste').scrollIntoView()}else if(location.hash==='#merci'){$('msg').textContent='Merci, vous êtes sur la liste ! On vous prévient dès l\'ouverture pour votre métier.';$('liste').scrollIntoView()}
 
-/* ===== 3D stage : une onde vocale en métal qui devient un devis ===== */
+/* ===== 3D stage : une onde vocale en métal qui devient un vrai devis ===== */
 const stage=$('stage'),cv=document.createElement('canvas');
 const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'});
 if(gl){stage.appendChild(cv);
-const N=144;
-// rng
+const N=144,TW=1024,TH=1350,W=2.2,H=2.9;
 let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+/* --- le devis, dessiné en 2D puis posé sur la feuille 3D (3 états : devis, signé, facturé) --- */
+const SERIF='"Instrument Serif",Georgia,serif',SANS='Manrope,system-ui,sans-serif';
+const INK='#1b1a18',GREY='#76716a',CU='#a8683a',RULE='#e3ddd2';
+function sheet(state,boxes){
+ const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');
+ const T=(s,px,py,font,col,al='left',rec=true)=>{x.font=font;x.fillStyle=col;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(s,px,py);
+  if(boxes&&rec){const w=x.measureText(s).width,sz=parseFloat(font.match(/(\d+)px/)[1]);boxes.push([al==='right'?px-w:px,py-sz*.72,w,sz*.72])}};
+ x.fillStyle='#f7f3ec';x.fillRect(0,0,TW,TH);
+ x.fillStyle=CU;x.fillRect(0,0,TW,10);
+ const L=84,R=TW-84;
+ T('Plomberie Martin',L,120,`54px ${SERIF}`,INK);
+ T('Artisan plombier chauffagiste · Lyon',L,160,`500 21px ${SANS}`,GREY);
+ const inv=state===2;
+ T(inv?'FACTURE':'DEVIS',R,118,`64px ${SERIF}`,CU,'right');
+ T(inv?'N° F-2027-052':'N° D-2027-118',R,160,`600 21px ${SANS}`,INK,'right');
+ x.fillStyle=RULE;x.fillRect(L,200,R-L,2);
+ T('CLIENT',L,252,`700 15px ${SANS}`,GREY);T('Mme Martin',L,288,`600 25px ${SANS}`,INK);T('12 rue des Lilas, Lyon',L,322,`500 21px ${SANS}`,GREY);
+ T('OBJET',R,252,`700 15px ${SANS}`,GREY,'right');T('Remplacement',R,288,`600 25px ${SANS}`,INK,'right');T('chauffe-eau 200 L',R,322,`500 21px ${SANS}`,GREY,'right');
+ x.fillStyle='#efe8dc';x.fillRect(L,372,R-L,52);
+ T('DÉSIGNATION',L+18,405,`700 15px ${SANS}`,GREY,'left',false);T('QTÉ',650,405,`700 15px ${SANS}`,GREY,'right',false);T('MONTANT HT',R-18,405,`700 15px ${SANS}`,GREY,'right',false);
+ [['Chauffe-eau électrique 200 L','1','689,00 €'],['Groupe de sécurité','1','48,00 €'],['Main-d\'œuvre','4 h','240,00 €']].forEach(([a,b,cc],i)=>{const y=482+i*64;
+  T(a,L+18,y,`500 25px ${SANS}`,INK);T(b,650,y,`500 25px ${SANS}`,GREY,'right');T(cc,R-18,y,`600 25px ${SANS}`,INK,'right');x.fillStyle=RULE;x.fillRect(L,y+24,R-L,1)});
+ const tx=590;
+ T('Total HT',tx,720,`500 23px ${SANS}`,GREY);T('977,00 €',R-18,720,`600 23px ${SANS}`,INK,'right');
+ T('TVA 10 %',tx,760,`500 23px ${SANS}`,GREY);T('97,70 €',R-18,760,`600 23px ${SANS}`,INK,'right');
+ x.fillStyle=INK;x.fillRect(tx,788,R-tx,2);
+ T('Total TTC',tx,842,`34px ${SERIF}`,INK);T('1 074,70 €',R-18,844,`44px ${SERIF}`,CU,'right');
+ if(inv){T('Acompte reçu',tx,888,`500 21px ${SANS}`,GREY);T('− 322,41 €',R-18,888,`600 21px ${SANS}`,INK,'right');
+  T('Reste à payer',tx,924,`600 21px ${SANS}`,INK);T('752,29 €',R-18,924,`700 21px ${SANS}`,INK,'right')}
+ else{T('Acompte 30 %',tx,888,`500 21px ${SANS}`,GREY);T('322,41 €',R-18,888,`600 21px ${SANS}`,INK,'right')}
+ T('TVA 10 % : travaux dans un logement de plus de 2 ans.',L,720,`500 17px ${SANS}`,GREY);
+ T('Devis gratuit, valable 30 jours.',L,748,`500 17px ${SANS}`,GREY);
+ // signature
+ x.strokeStyle=RULE;x.lineWidth=2;x.strokeRect(L,1000,420,220);
+ T('BON POUR ACCORD',L+22,1040,`700 15px ${SANS}`,GREY);
+ if(state>=1){x.strokeStyle='#22314f';x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.beginPath();
+  for(let i=0;i<=120;i++){const t=i/120,px=L+50+t*330,py=1140-26*Math.sin(t*15)*Math.sin(t*3.2)-18*Math.sin(t*5);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+  T('Signé en ligne par Mme Martin',L+22,1200,`500 17px ${SANS}`,GREY);
+  x.save();x.translate(R-150,1110);x.rotate(-.12);x.strokeStyle=inv?'#2f6b55':CU;x.fillStyle=x.strokeStyle;x.lineWidth=4;
+  x.beginPath();x.roundRect(-150,-72,300,144,18);x.stroke();x.textAlign='center';
+  x.font=`800 25px ${SANS}`;x.fillText(inv?'FACTURE ÉMISE':'ACOMPTE REÇU',0,-14);
+  x.font=`600 19px ${SANS}`;x.fillText(inv?'format électronique':'322,41 € · carte',0,20);x.fillText(inv?'plateforme agréée':'18/12/2026',0,48);x.restore()}
+ x.fillStyle=GREY;x.font=`500 15px ${SANS}`;x.textAlign='left';x.fillText('Exemple fictif généré par Ouvrio',L,1296);
+ return c}
+/* --- positions des barres : elles atterrissent exactement sur les lignes du devis --- */
+const boxes=[];sheet(0,boxes);
+const px2=(bx,by)=>[(bx/TW-.5)*W,(.5-by/TH)*H];
+const segs=[];boxes.forEach(([bx,by,bw,bh])=>{const n=Math.max(1,Math.round(bw/70));for(let i=0;i<n;i++)segs.push([bx+bw*i/n,by,bw/n-4,bh])});
 const pA=[],sA=[],pB=[],sB=[],seed=[];
-// layout A : anneau d'onde vocale
 for(let i=0;i<N;i++){const a=i/N*Math.PI*2,h=.18+1.05*Math.pow(Math.abs(Math.sin(i*.31)*Math.cos(i*.083+1)),1.4);
- pA.push(Math.cos(a)*1.75,0,Math.sin(a)*1.75);sA.push(.034,h,.034);seed.push(rnd())}
-// layout B : feuille de devis (lignes de texte)
-const rows=[[.9],[.5,.35],[],[1.1,.3],[.8,.42,.3],[1.0,.55],[.6,.3,.4],[],[.7,.6],[.85,.5],[.5,.3,.6],[],[.45,.5],[1.3],[],[.6,.25]];
-const W=2.2,H=2.9,top=1.2;let idx=0;
-rows.forEach((r,ri)=>{let x=-W/2+.25;const y=top-ri*.16;r.forEach((w,wi)=>{
- const right=(ri===13||ri===15);const xx=right?W/2-.25-w+ (wi?0:0):x;
- if(idx<N){pB.push(xx+w/2,y,.02);sB.push(w,ri===0?.07:.035,.02);idx++}x+=w+.08})});
-// reste : petites marques de signature / tampon en bas à droite
-const rest=N-idx;for(let j=0;idx<N;j++,idx++){const t=j/rest;
- pB.push(-.85+t*.75,-1.13+.09*Math.sin(t*15)*Math.sin(t*3.1),.025);sB.push(.028,.028,.02)}
-// plaque de la feuille : instance supplémentaire
-pA.push(0,0,0);sA.push(0,0,0);pB.push(0,-.05,-.03);sB.push(W,H,.012);seed.push(2);
+ pA.push(Math.cos(a)*1.75,0,Math.sin(a)*1.75);sA.push(.034,h,.034);seed.push(rnd());
+ let s=segs[i%segs.length];if(i>=segs.length){const t=(i-segs.length)/(N-segs.length);s=[84+50+t*330,1140-26*Math.sin(t*15)*Math.sin(t*3.2),10,10]}
+ const [X,Y]=px2(s[0]+s[2]/2,s[1]+s[3]/2);pB.push(X,Y,.0);sB.push(Math.max(.02,s[2]/TW*W),Math.max(.018,s[3]/TH*H),.025)}
+pA.push(0,0,0);sA.push(0,0,0);pB.push(0,0,-.03);sB.push(W,H,.014);seed.push(2);
 const M=N+1;
 const box=new Float32Array([
-// pos, normal
 -.5,-.5,.5,0,0,1,.5,-.5,.5,0,0,1,.5,.5,.5,0,0,1,-.5,-.5,.5,0,0,1,.5,.5,.5,0,0,1,-.5,.5,.5,0,0,1,
 .5,-.5,-.5,0,0,-1,-.5,-.5,-.5,0,0,-1,-.5,.5,-.5,0,0,-1,.5,-.5,-.5,0,0,-1,-.5,.5,-.5,0,0,-1,.5,.5,-.5,0,0,-1,
 -.5,.5,.5,0,1,0,.5,.5,.5,0,1,0,.5,.5,-.5,0,1,0,-.5,.5,.5,0,1,0,.5,.5,-.5,0,1,0,-.5,.5,-.5,0,1,0,
@@ -443,35 +481,32 @@ const box=new Float32Array([
 const vs=`#version 300 es
 layout(location=0)in vec3 p;layout(location=1)in vec3 n;
 layout(location=2)in vec3 pa;layout(location=3)in vec3 sa;layout(location=4)in vec3 pb;layout(location=5)in vec3 sb;layout(location=6)in float sd;
-uniform mat4 P;uniform mat4 V;uniform float m,t,sig,fly;uniform vec2 off;
-out vec3 vn,vw;out float vs,vk,vg;
+uniform mat4 P;uniform mat4 V;uniform float m,t,rev,fly;uniform vec2 off;
+out vec3 vn,vw;out vec2 uv;out float vs,vf;
 mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0,-s,0,1,0,s,0,c);}
 mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}
 void main(){
- float k=sd>1.5?smoothstep(.35,1.,m):smoothstep(sd*.45,sd*.45+.55,m);
+ float pl=step(1.5,sd);
+ float k=pl>.5?smoothstep(.3,.85,m):smoothstep(sd*.45,sd*.45+.55,m);
  vec3 s=sa;s.y*=.55+.45*sin(t*2.2+sd*31.)*(1.-k);
  vec3 lp=mix(pa,pb,k)+vec3(0,sin(t*1.3+sd*9.)*.04*(1.-k),0);
  vec3 sc=mix(s,sb,k);
- // éparpillement en milieu de transition
- float mid=sin(k*3.14159)*(sd>1.5?0.:1.);
- lp+=vec3(sin(sd*71.),cos(sd*53.),sin(sd*97.))*.5*mid;
- vec3 w=p*sc;
- mat3 R=ry(mix(t*.12,-.38+sin(t*.4)*.05,smoothstep(0.,1.,m)) + off.y)*rx(mix(.42,.08,smoothstep(0.,1.,m))+off.x*.3);
- vec3 wp=R*(w+lp);
- wp.y+=fly*.15;wp.z+=fly*.9;
- vw=wp;vn=R*n;vs=sd;vk=k;vg=sig;
+ lp+=vec3(sin(sd*71.),cos(sd*53.),sin(sd*97.))*.5*sin(k*3.14159)*(1.-pl);
+ sc*=1.-rev*(1.-pl);
+ float mm=smoothstep(0.,1.,m);
+ mat3 R=ry(mix(t*.12,-.2+sin(t*.4)*.035,mm)+off.y*(1.-.6*mm))*rx(mix(.42,.04,mm)+off.x*.3*(1.-.6*mm));
+ vec3 wp=R*(p*sc+lp);
+ wp.y+=fly*.06;
+ vw=wp;vn=R*n;vs=sd;uv=p.xy+.5;vf=n.z;
  gl_Position=P*V*vec4(wp,1);
 }`;
 const fs=`#version 300 es
-precision highp float;in vec3 vn,vw;in float vs,vk,vg;uniform vec3 cam;out vec4 o;
+precision highp float;in vec3 vn,vw;in vec2 uv;in float vs,vf;
+uniform vec3 cam;uniform float rev,s1,s2;uniform sampler2D t0,t1,t2;out vec4 o;
 void main(){
  vec3 N=normalize(vn),Vd=normalize(cam-vw),L=normalize(vec3(-.6,.9,.7)),L2=normalize(vec3(.8,-.2,.4));
  vec3 cu=vec3(.88,.69,.51),ch=vec3(.93,.9,.86);
  vec3 base=mix(ch,cu,step(.62,fract(vs*7.13)));
- float plate=step(1.5,vs);
- // signature : balayage cuivré
- float sw=smoothstep(vg-.25,vg,1.-fract(vs*3.7))*(1.-plate)*vk;
- base=mix(base,vec3(1.,.78,.55),sw*.8);
  vec3 R=reflect(-Vd,N);
  float env=smoothstep(-.3,1.,R.y);
  vec3 envc=mix(vec3(.05,.05,.06),vec3(1.,.93,.84),env)+vec3(.9,.55,.3)*pow(max(dot(R,L2),0.),6.)*.6;
@@ -479,8 +514,12 @@ void main(){
  float spec=pow(max(dot(N,normalize(L+Vd)),0.),48.);
  float fr=pow(1.-max(dot(N,Vd),0.),3.);
  vec3 c=base*(dif*.45+envc*.75)+spec*vec3(1.,.95,.9)+fr*cu*.6;
- vec3 pc=vec3(.075,.078,.085)+fr*vec3(.5,.38,.28)*.8+spec*.15;
- c=mix(c,pc,plate);
+ if(vs>1.5){
+  vec3 dark=vec3(.075,.078,.085)+fr*vec3(.5,.38,.28)*.8+spec*.15;
+  vec3 tex=mix(mix(texture(t0,uv).rgb,texture(t1,uv).rgb,s1),texture(t2,uv).rgb,s2);
+  vec3 paper=tex*(.9+.1*max(dot(N,L),0.))+spec*.04;
+  c=vf>.5?mix(dark,paper,rev):mix(dark,vec3(.82,.79,.74),rev*.6);
+ }
  o=vec4(c,1);
 }`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s}
@@ -490,43 +529,49 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,b
 gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);
 gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
 [[pA,2,3],[sA,3,3],[pB,4,3],[sB,5,3],[seed,6,1]].forEach(([a,l,s])=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(l,1)});
-const U=n=>gl.getUniformLocation(pr,n);const uP=U('P'),uV=U('V'),um=U('m'),ut=U('t'),usig=U('sig'),ufly=U('fly'),uoff=U('off'),ucam=U('cam');
+const U=n=>gl.getUniformLocation(pr,n);const uP=U('P'),uV=U('V'),um=U('m'),ut=U('t'),urev=U('rev'),us1=U('s1'),us2=U('s2'),ufly=U('fly'),uoff=U('off'),ucam=U('cam');
+const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+const texs=[0,1,2].map(i=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx);gl.uniform1i(U('t'+i),i);return tx});
+function upload(){gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);[0,1,2].forEach(i=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,texs[i]);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet(i));gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,8)})}
+upload();if(document.fonts)document.fonts.ready.then(()=>{upload();requestAnimationFrame(frame)});
 gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
 let w=0,h=0,mob=false;
-function resize(){const dpr=Math.min(devicePixelRatio||1,1.75);w=innerWidth;h=innerHeight;mob=w<900;cv.width=w*dpr;cv.height=h*dpr;gl.viewport(0,0,cv.width,cv.height)}
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;mob=w<900;cv.width=w*dpr;cv.height=h*dpr;gl.viewport(0,0,cv.width,cv.height)}
 addEventListener('resize',resize);resize();
 function persp(f,a,n,fa){const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0])}
 let px=0,py=0,tx=0,ty=0;
 addEventListener('pointermove',e=>{tx=(e.clientY/h-.5)*.4;ty=(e.clientX/w-.5)*.5},{passive:true});
-// progression du scroll
-const chaps=[...document.querySelectorAll('.chap')],story=document.querySelector('.story'),demo=$('demo');
-let cm=0,csig=0,cfly=0,vis=true;
-function targets(){const vh=innerHeight;let m=0,sig=0,fly=0;
- const hero=document.querySelector('.hero').getBoundingClientRect();
+const chaps=[...document.querySelectorAll('.chap')],demo=$('demo');
+const cl=v=>Math.min(1,Math.max(0,v));
+let cm=0,crev=0,cs1=0,cs2=0,vis=true;
+function targets(){const vh=innerHeight;
  const c1=chaps[1].getBoundingClientRect(),c2=chaps[2].getBoundingClientRect(),c3=chaps[3].getBoundingClientRect();
- m=Math.min(1,Math.max(0,(vh*.9-c1.top)/(vh*.9)));
- sig=Math.min(1.3,Math.max(0,(vh*.9-c2.top)/(vh*.7))*1.3);
- fly=Math.min(1,Math.max(0,(vh*.6-c3.bottom)/(vh*.6)));
- const dr=demo.getBoundingClientRect();const op=Math.min(1,Math.max(0,dr.top/(vh*.7)));
+ const m=cl((vh*.95-c1.top)/(vh*.8));
+ const rev=cl((vh*.95-c1.top)/(vh*.8)*1.6-.75);
+ const s1=cl((vh*.75-c2.top)/(vh*.45));
+ const s2=cl((vh*.75-c3.top)/(vh*.45));
+ const dr=demo.getBoundingClientRect();const op=cl(dr.top/(vh*.7));
  stage.style.opacity=op;vis=op>0.01;
- return[m,sig,fly]}
-let t0=performance.now(),last=0,on=true;
+ return[m,rev,s1,s2]}
+let t0=performance.now(),on=true;
 document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)requestAnimationFrame(frame)});
-function frame(now){if(!on)return;
- const [m,sig,fly]=targets();
- const e=red?1:.08;cm+=(m-cm)*e;csig+=(sig-csig)*e;cfly+=(fly-cfly)*e;px+=(tx-px)*.05;py+=(ty-py)*.05;
+function frame(now){if(!on)return;now=now||performance.now();
+ const [m,rev,s1,s2]=targets();
+ const e=red?1:.08;cm+=(m-cm)*e;crev+=(rev-crev)*e;cs1+=(s1-cs1)*e;cs2+=(s2-cs2)*e;px+=(tx-px)*.05;py+=(ty-py)*.05;
  if(vis){
  const t=red?4:(now-t0)/1000;
  const asp=w/h,fov=mob?.75:.6;
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const P=persp(fov,asp,.1,50);
- // décalage du sujet : à droite sur bureau, en haut sur mobile
- const ox=mob?0:1.55*Math.min(1.25,asp/1.6),oy=mob?2.25-cm*.7:0,dist=mob?11:7.4;
+ // à droite sur bureau, en haut sur mobile ; la feuille se rapproche pour être lisible
+ const ox=mob?0:1.5*Math.min(1.25,asp/1.6),oy=mob?2.25-cm*1.2:-cm*.12,dist=mob?11-cm*2.6:7.4-cm*1.1;
  const V=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,ox,oy,-dist,1]);
  gl.uniformMatrix4fv(uP,false,P);gl.uniformMatrix4fv(uV,false,V);
- gl.uniform1f(um,cm);gl.uniform1f(ut,t);gl.uniform1f(usig,csig);gl.uniform1f(ufly,cfly);gl.uniform2f(uoff,px,py);gl.uniform3f(ucam,-ox,-oy,dist);
+ gl.uniform1f(um,cm);gl.uniform1f(ut,t);gl.uniform1f(urev,crev);gl.uniform1f(us1,cs1);gl.uniform1f(us2,cs2);gl.uniform1f(ufly,cs2);gl.uniform2f(uoff,px,py);gl.uniform3f(ucam,-ox,-oy,dist);
  gl.drawArraysInstanced(gl.TRIANGLES,0,36,M);}
- if(!red||Math.abs(m-cm)+Math.abs(sig-csig)>.001)requestAnimationFrame(frame);
+ if(!red||Math.abs(m-cm)+Math.abs(rev-crev)+Math.abs(s1-cs1)+Math.abs(s2-cs2)>.001)requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 if(red)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
